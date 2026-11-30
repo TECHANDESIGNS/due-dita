@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Due Dita</title>
+<style>
+  :root { --bg:#090a0c; --panel:#13151a; --text:#f2f2f2; --muted:#8a8f98; --amber:#ffb000; --warn:#ff4d3d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 -apple-system, system-ui, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font:700 34px/1.1 -apple-system, system-ui, sans-serif; font-stretch:condensed; margin:6px 0 8px; }
+  .k { color:var(--muted); font-size:15px; }
+  .panel { background:var(--panel); border-radius:6px; padding:16px; margin:18px 0; }
+  .btn { display:block; text-align:center; background:var(--amber); color:#000; font-weight:700; padding:14px; border-radius:6px; text-decoration:none; margin-top:12px; }
+  .ghost { background:transparent; color:var(--amber); border:1px solid var(--amber); }
+  .code { font:700 28px ui-monospace, monospace; letter-spacing:2px; color:var(--amber); }
+  .sos { background:var(--warn); color:#fff; padding:14px 16px; border-radius:6px; font-weight:700; }
+  iframe { width:100%; height:320px; border:0; border-radius:6px; }
+</style>
+</head>
+<body><main id="app"><p class="k">Caricamento…</p></main>
+<script>
+// Uses the public (publishable) key: these two functions only answer to whoever holds the code or link.
+const URL_ = "https://wdqnzinieupecggoapep.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_zT_NBQNflV5BSJbB7kZF7w_C-N-F41W";
+const APP_STORE = ""; // set to the App Store (or public TestFlight) link when available
+const q = new URLSearchParams(location.search);
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rpc = (fn, body) => fetch(URL_ + fn, { method:"POST", headers:{ apikey:KEY, "Content-Type":"application/json" }, body:JSON.stringify(body) }).then(r => r.json());
+const when = d => new Date(d).toLocaleString("it-IT", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
+
+async function invite(code) {
+  const x = await rpc("invite_preview", { p_code: code });
+  if (!x) { app.innerHTML = `<h1>Invito non valido</h1><p class="k">Il codice non esiste più.</p>`; return; }
+  const ride = x.kind === "ride";
+  app.innerHTML = `
+    <p class="k">${ride ? "Uscita in moto" : "Motoclub"} su Due Dita</p>
+    <h1>${esc(x.title)}</h1>
+    ${ride ? `<p>${esc(when(x.starts_at))}<br>Ritrovo: ${esc(x.meet_name)}</p><p class="k">Organizza ${esc(x.owner_name)} · ${x.members} partecipanti</p>`
+           : `<p class="k">${esc(x.city || "")} · ${x.members} iscritti</p>`}
+    <div class="panel"><p class="k">Codice ${ride ? "uscita" : "club"}</p><div class="code">${esc(code.toUpperCase())}</div>
+      <a class="btn" href="duedita://${ride ? "u" : "c"}/${encodeURIComponent(code)}">Apri in Due Dita</a>
+      ${APP_STORE ? `<a class="btn ghost" href="${APP_STORE}">Scarica l’app</a>` : `<p class="k">L’app per iPhone arriva presto sull’App Store.</p>`}</div>
+    <p class="k">Non hai l’app? Scaricala, poi in Home tocca “Ho un codice” e inserisci quello qui sopra.</p>`;
+}
+
+async function live(token) {
+  const x = await rpc("live_view", { p_token: token });
+  if (!x) { app.innerHTML = `<h1>Condivisione finita</h1><p class="k">Il giro è terminato o il link è scaduto.</p>`; return; }
+  const has = x.lat != null;
+  const d = 0.01;
+  app.innerHTML = `
+    ${x.emergency ? `<div class="sos">Possibile caduta rilevata. ${esc(x.name)} non ha risposto all’avviso. Prova a chiamarlo; se non risponde chiama il 112 e indica la posizione qui sotto.</div>` : ""}
+    <p class="k">Posizione condivisa da</p><h1>${esc(x.name)}</h1>
+    <p class="k">${x.active ? "In giro adesso" : "Condivisione terminata"}${x.at ? " · aggiornata " + esc(new Date(x.at).toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"})) : ""}${x.kmh != null && x.active ? " · " + Math.round(x.kmh) + " km/h" : ""}</p>
+    ${has ? `<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=${x.lon-d},${x.lat-d},${x.lon+d},${x.lat+d}&marker=${x.lat},${x.lon}" title="Mappa"></iframe>
+      <a class="btn" href="https://maps.apple.com/?q=${x.lat},${x.lon}">Apri in Mappe</a>
+      <a class="btn ghost" href="https://www.google.com/maps?q=${x.lat},${x.lon}">Apri in Google Maps</a>` : `<p>In attesa della prima posizione…</p>`}
+    <p class="k">La pagina si aggiorna da sola ogni 30 secondi.</p>`;
+}
+
+const code = q.get("u") || q.get("c"), token = q.get("l");
+if (token) { live(token); setInterval(() => live(token), 30000); }
+else if (code) invite(code);
+else app.innerHTML = `<h1>Due Dita</h1><p>Trova motociclisti vicino a te, esci in gruppo, salutali con due dita.</p>${APP_STORE ? `<a class="btn" href="${APP_STORE}">Scarica l’app</a>` : `<p class="k">Presto sull’App Store per iPhone.</p>`}`;
+</script>
+</body>
+</html>
