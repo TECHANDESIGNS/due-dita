@@ -251,35 +251,56 @@ const rpc = (fn, body) => fetch(URL_ + fn, { method:"POST", headers:{ apikey:KEY
 const when = d => new Date(d).toLocaleString("it-IT", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
 const storeLine = `${APP_STORE ? `<a class="btn ghost" href="${APP_STORE}">Scarica per iPhone</a>` : ""}${PLAY_STORE ? `<a class="btn ghost" href="${PLAY_STORE}">Scarica per Android</a>` : ""}${!APP_STORE && !PLAY_STORE ? `<p class="k">L’app arriva presto su App Store e Google Play.</p>` : ""}`;
 
+const NAME = "Biker Wave"; // the stores still say Due Dita until the new version is out: say both
+const day = d => new Date(d).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" });
+const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d+/g, "");
+const ics = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/[;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
+function calendar(x, code) { // same file as the apps make
+  const end = x.ends_at ?? new Date(new Date(x.starts_at).getTime() + 4 * 3600e3), url = location.origin + location.pathname + "?u=" + code;
+  const l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Biker Wave//IT", "BEGIN:VEVENT", `UID:${code}@bikerwave`, `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(x.starts_at)}`, `DTEND:${stamp(end)}`,
+    `SUMMARY:${ics(x.title)}`, `LOCATION:${ics(x.meet_name)}`, `DESCRIPTION:${ics([x.note, url].filter(Boolean).join("\n"))}`, `URL:${url}`, "END:VEVENT", "END:VCALENDAR"];
+  return URL.createObjectURL(new Blob([l.join("\r\n") + "\r\n"], { type:"text/calendar" }));
+}
+
 async function invite(code) {
   const x = await rpc("invite_preview", { p_code: code });
-  if (!x) { app.innerHTML = `<a class="back" href="./">← Due Dita</a><h1>Invito non valido</h1><p class="k">Il codice non esiste più.</p>`; return; }
+  if (!x || x.code) { app.innerHTML = `<a class="back" href="./">← ${NAME}</a><h1>Invito non valido</h1><p class="k">Il codice non esiste più.</p>`; return; }
   const ride = x.kind === "ride";
+  const what = !ride ? "Motoclub" : x.type === "flash" ? "Giro al volo" : x.type === "event" ? "Evento" : "Uscita in moto";
+  const full = ride && x.max_riders && x.members >= x.max_riders;
   app.innerHTML = `
-    <a class="back" href="./">← Due Dita</a>
-    <p class="k">${ride ? "Uscita in moto" : "Motoclub"} su Due Dita</p>
+    <a class="back" href="./">← ${NAME}</a>
+    <p class="k">${what} su ${NAME}</p>
     <h1>${esc(x.title)}</h1>
-    ${ride ? `<p>${esc(when(x.starts_at))}<br>Ritrovo: ${esc(x.meet_name)}</p><p class="k">Organizza ${esc(x.owner_name)} · ${x.members} partecipanti</p>`
+    ${ride ? `<p>${esc(when(x.starts_at))}${x.ends_at ? "<br>Fino a " + esc(when(x.ends_at)) : ""}<br>Ritrovo: ${esc(x.meet_name)}${x.route_name ? "<br>Percorso: " + esc(x.route_name) : ""}</p>
+           ${x.note ? `<p>${esc(x.note)}</p>` : ""}<p class="k">Organizza ${esc(x.owner_name)} · ${x.members} ${x.members == 1 ? "partecipante" : "partecipanti"}${full ? " · al completo" : ""}</p>`
            : `<p class="k">${esc(x.city || "")} · ${x.members} iscritti</p>`}
-    <div class="panel"><p class="k">Codice ${ride ? "uscita" : "club"}</p><div class="code">${esc(code.toUpperCase())}</div>
-      <a class="btn" href="duedita://${ride ? "u" : "c"}/${encodeURIComponent(code)}">Apri in Due Dita</a>
-      ${storeLine}</div>
-    <p class="k">Non hai l’app? Scaricala, poi in Home tocca “Ho un codice” e inserisci quello qui sopra.</p>`;
+    ${x.expired ? `<p><b>Questo invito è scaduto.</b></p>` : `<div class="panel"><p class="k">Codice ${ride ? "uscita" : "club"}</p><div class="code">${esc(code.toUpperCase())}</div>
+      <a class="btn" href="duedita://${ride ? "u" : "c"}/${encodeURIComponent(code)}">Apri nell’app</a>
+      ${ride ? `<a class="btn ghost" id="cal" download="uscita.ics">Aggiungi al calendario</a>` : ""}
+      ${storeLine}</div>`}
+    <p class="k">Non hai l’app? Scaricala (nei negozi può chiamarsi ancora Due Dita), poi nella schermata Oggi tocca “Ho un codice” e inserisci quello qui sopra.</p>`;
+  const cal = document.getElementById("cal");
+  if (cal) cal.href = calendar(x, code.toUpperCase());
 }
 
 async function live(token) {
   const x = await rpc("live_view", { p_token: token });
-  if (!x) { app.innerHTML = `<h1>Condivisione finita</h1><p class="k">Il giro è terminato o il link è scaduto.</p>`; return; }
-  const has = x.lat != null;
-  const d = 0.01;
+  if (!x || x.code) { app.innerHTML = `<h1>Condivisione finita</h1><p class="k">Il giro è terminato o il link è scaduto.</p>`; return; }
+  if (x.arrived_at && !x.emergency) { app.innerHTML = `<p class="k">${NAME}</p><h1>${esc(x.name)} è arrivato</h1><p>Ha confermato alle ${esc(day(x.arrived_at))} che va tutto bene.</p>`; return; }
+  const has = x.lat != null, d = 0.01, age = x.age_s ?? null;
+  const fresh = age == null ? "" : age < 90 ? "posizione aggiornata adesso" : age < 3600 ? `posizione di ${Math.round(age / 60)} minuti fa` : `posizione delle ${day(x.at)}`;
   app.innerHTML = `
-    ${x.emergency ? `<div class="sosbox">Possibile caduta rilevata. ${esc(x.name)} non ha risposto all’avviso. Prova a chiamarlo; se non risponde chiama il 112 e indica la posizione qui sotto.</div>` : ""}
+    ${x.emergency ? `<div class="sosbox">Possibile caduta rilevata. ${esc(x.name)} non ha risposto all’avviso. Prova a chiamare; se non risponde chiama il 112 e indica la posizione qui sotto.</div>` : ""}
+    ${x.late && !x.emergency ? `<div class="sosbox">${esc(x.name)} non ha confermato il rientro${x.due_at ? " previsto alle " + esc(day(x.due_at)) : ""}. Spesso è solo un telefono scarico: prova a chiamare. Se temi un incidente, 112.</div>` : ""}
     <p class="k">Posizione condivisa da</p><h1>${esc(x.name)}</h1>
-    <p class="k">${x.active ? "In giro adesso" : "Condivisione terminata"}${x.at ? " · aggiornata " + esc(new Date(x.at).toLocaleTimeString("it-IT", {hour:"2-digit", minute:"2-digit"})) : ""}${x.kmh != null && x.active ? " · " + Math.round(x.kmh) + " km/h" : ""}</p>
+    <p class="k">${x.active ? "In giro adesso" : "Condivisione terminata"}${fresh ? " · " + esc(fresh) : ""}${x.kmh != null && x.active && age < 90 ? " · " + Math.round(x.kmh) + " km/h" : ""}</p>
+    ${x.active && age > 600 ? `<p>Da un po’ non arrivano aggiornamenti: di solito è una zona senza segnale.</p>` : ""}
+    ${x.due_at && !x.late && x.active ? `<p>Rientro previsto alle ${esc(day(x.due_at))}.</p>` : ""}
     ${has ? `<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=${x.lon-d},${x.lat-d},${x.lon+d},${x.lat+d}&marker=${x.lat},${x.lon}" title="Mappa"></iframe>
       <a class="btn" href="https://maps.apple.com/?q=${x.lat},${x.lon}">Apri in Mappe</a>
       <a class="btn ghost" href="https://www.google.com/maps?q=${x.lat},${x.lon}">Apri in Google Maps</a>` : `<p>In attesa della prima posizione…</p>`}
-    <p class="k">La pagina si aggiorna da sola ogni 30 secondi.</p>`;
+    <p class="k">La pagina si aggiorna da sola ogni 30 secondi${x.active ? `. Il link vale fino alle ${esc(day(x.expires_at))}` : ""}.</p>`;
 }
 
 const code = q.get("u") || q.get("c"), token = q.get("l");
