@@ -241,9 +241,9 @@ footer a:hover{color:var(--amber)}
 // Public (publishable) key: these two functions only answer to whoever holds the code or link.
 const URL_ = "https://wdqnzinieupecggoapep.supabase.co/rest/v1/rpc/";
 const KEY = "sb_publishable_zT_NBQNflV5BSJbB7kZF7w_C-N-F41W";
-// Store links: leave empty until the app is live; the buttons then read "In arrivo".
-const APP_STORE = "";   // e.g. https://apps.apple.com/app/id6841178946
-const PLAY_STORE = "";  // e.g. https://play.google.com/store/apps/details?id=app.duedita.mobile
+// Store links (both live since 2026-12-25). Empty = the buttons read "In arrivo".
+const APP_STORE = "https://apps.apple.com/app/id6841178946";
+const PLAY_STORE = "https://play.google.com/store/apps/details?id=app.duedita.mobile";
 const q = new URLSearchParams(location.search);
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
