@@ -3,6 +3,8 @@
 :root { --bg:#06121e; --panel:#0d2030; --text:#f1f6fa; --muted:#94aabb; --line:rgba(241,246,250,.12); --accent:#2bb8e6; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, system-ui, sans-serif; }
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;background:url(assets/grain.png) 0 0/var(--g,96px),radial-gradient(460px at 0 0,color-mix(in srgb,var(--accent) 8%,transparent),transparent)} /* the apps' Backdrop: glow and film grain (tools/grain.py) */
+@media(max-resolution:1.4dppx){:root{--g:192px}} /* one grain, one pixel */
 main { max-width:680px; margin:0 auto; padding:40px 20px 64px; }
 h1, h2, h3 { font-family:ui-serif, "New York", Georgia, serif; line-height:1.15; }
 h1 { font-size:40px; margin:8px 0 12px; }
