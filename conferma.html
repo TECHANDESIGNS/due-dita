@@ -1,0 +1,37 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confermata · Biker Wave</title><meta name="robots" content="noindex"><meta name="theme-color" content="#06121e"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/icon.png">
+<!-- Where the link of the confirmation email lands (Supabase: Authentication, URL Configuration). The account is already confirmed when this page opens. -->
+<script>
+// Supabase puts the session, or the error, after "#". The app signs in by itself: take it out of the address at once, and keep nothing.
+const back = new URLSearchParams((location.hash || location.search).slice(1)), failed = back.has('error') || back.has('error_code')
+history.replaceState(null, '', location.pathname)
+</script>
+<style>
+@font-face{font-family:Lit;font-weight:700;src:url(assets/fonts/serif_bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Int;font-weight:400;src:url(assets/fonts/sans_regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Int;font-weight:600;src:url(assets/fonts/sans_semibold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#06121e;--panel:#0d2030;--text:#f1f6fa;--muted:#94aabb;--accent:#2bb8e6;--ink:#03131e}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(460px at 0 0,#2bb8e614,transparent) var(--bg);color:var(--text);font:17px/1.5 Int,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:460px;margin:auto;padding:48px 20px}
+img{width:88px;height:88px;border-radius:20px;display:block;margin-bottom:28px}
+.k{font:500 12px ui-monospace,Menlo,monospace;color:var(--muted)}
+h1{font:700 clamp(34px,9vw,42px)/1.1 Lit,ui-serif,Georgia,serif;margin:12px 0;text-wrap:balance}
+p{color:var(--muted);text-wrap:pretty}
+.b{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:6px;background:var(--accent);color:var(--ink);font-weight:600;text-decoration:none;margin-top:30px}
+.b:active{transform:scale(.975)}.b:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.lane{height:2px;margin-top:34px;background:repeating-linear-gradient(90deg,#f1f6fa2e 0 10px,transparent 10px 18px)}
+.s{font-size:15px;margin-top:18px}.s a{color:var(--accent)}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<img src="assets/icon.png" alt="">
+<div id="ok"><p class="k">Biker Wave  ·  account</p><h1>Email confermata. Si parte.</h1><p>Torna nell’app, tocca Accedi ed entra con la tua email e la password che hai scelto.</p></div>
+<div id="no" hidden><p class="k">Biker Wave  ·  account</p><h1>Questo link non vale più.</h1><p>È scaduto, oppure l’hai già usato. Se l’hai già usato va tutto bene: apri l’app e fai Accedi. Altrimenti, nell’app tocca “Invia di nuovo”.</p></div>
+<a class="b" href="duedita://confirm">Apri Biker Wave</a>
+<div class="lane"></div>
+<p class="s">Sei al computer? Apri l’app sul telefono: l’account è lo stesso. <a href="supporto.html">Serve aiuto?</a></p>
+</main>
+<script>if (failed) { ok.hidden = true; no.hidden = false; document.title = 'Link scaduto · Biker Wave' }</script>
+</body></html>
