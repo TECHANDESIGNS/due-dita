@@ -22,259 +22,235 @@
 @font-face{font-family:Int;font-weight:400;src:url(assets/fonts/sans_regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Int;font-weight:600 700;src:url(assets/fonts/sans_semibold.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Num;font-weight:800;src:url(assets/fonts/numeral_heavy.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--bg:#06121e;--panel:#0d2030;--text:#f1f6fa;--soft:#c3d1dc;--muted:#94aabb;--line:rgba(241,246,250,.13);--amber:#2bb8e6;--warn:#f74d40;--green:#45d985;--sign:#6d3a1e;--ink:#03131e;
+/* The rules are in DESIGN.md. Phone first; the wide layout is the exception (min-width:900px). */
+:root{color-scheme:dark;--bg:#06121e;--panel:#0d2030;--panel2:#142c41;--text:#f1f6fa;--muted:#94aabb;--accent:#2bb8e6;--onAccent:#03131e;--go:#45d985;--signal:#fac929;--warn:#f74d40;--sign:#6b3d26;
+  --line:color-mix(in srgb,var(--text) 12%,transparent);--strong:color-mix(in srgb,var(--text) 24%,transparent);--amber:var(--accent);--pad:20px;
   --serif:Lit,ui-serif,"New York",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:Int,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;--num:Num,Impact,"Arial Narrow",sans-serif}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--amber)} img{max-width:100%;display:block;height:auto}
-h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0;padding:0} ul{list-style:none}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,60px)} h3{font-size:clamp(27px,3.1vw,40px)}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:56ch}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--text);color:var(--ink);padding:10px 14px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+#landing{overflow-x:clip} /* on body it would not stop phones from widening the page */
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}img,video,svg{display:block;max-width:100%}
+a{color:var(--accent)}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.018em;text-wrap:balance}
+h2{font-size:clamp(34px,9.4vw,68px)}
+.w{width:min(1160px,100% - 2*var(--pad));margin-inline:auto}
+.lead{color:var(--muted);font-size:clamp(17px,4.5vw,20px);max-width:34em;margin-top:16px;text-wrap:pretty}
+.k{font:500 12px/1.5 var(--mono);color:var(--muted)}
+.n{font-family:var(--num);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+section{padding-block:clamp(72px,19vw,150px) 0}
+.ex{display:inline-block;border:1px solid var(--strong);border-radius:3px;padding:1px 5px;font:500 11px/1.4 var(--mono);color:var(--muted);vertical-align:2px}
 
-nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.on{background:rgba(6,18,30,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:700 21px var(--serif);white-space:nowrap}
-.brand img{width:34px;height:34px;border-radius:9px}
-.links{display:flex;gap:26px;align-items:center}
-.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:12px 0}.links a:hover{color:var(--text)}
-.links .pill{background:var(--amber);color:var(--ink);font-weight:600;padding:10px 18px;border-radius:8px}.links .pill:hover{color:var(--ink);background:#5ccbf0}
-@media(max-width:820px){.links a:not(.pill){display:none}}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .5s;padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+.lock{display:flex;align-items:center;gap:8px;font:700 20px var(--serif);color:var(--text);text-decoration:none;min-height:44px}
+.lock svg{width:27px;height:27px;fill:var(--text)}
+.get{display:flex;align-items:center;min-height:44px;padding:0 4px 0 16px;color:var(--accent);font-weight:600;text-decoration:none}
 
-.hero{position:relative;min-height:min(1080px,100svh);padding-top:clamp(104px,13vh,140px);overflow:clip;text-align:center;isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero h1{font-size:clamp(40px,5.7vw,82px);max-width:24ch;margin-inline:auto}
-.hero .lead{margin:20px auto 26px;color:#dbe7ef}
-.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.store{display:flex;align-items:center;gap:12px;background:var(--text);color:var(--ink);text-decoration:none;padding:10px 20px 10px 15px;border-radius:11px;min-height:58px;text-align:left;transition:transform .2s}
-a.store:hover{transform:translateY(-3px)} .store svg{width:27px;height:27px;flex:none}
-.store small{display:block;font-size:12px;line-height:1.2;opacity:.75}.store strong{display:block;font-size:19px;line-height:1.15}
-@media(max-width:430px){.store{padding:8px 14px 8px 11px;gap:9px}.store strong{font-size:17px}.stores{gap:9px}}
-.note{font-size:15px;color:#cfdfe9;margin:14px auto 0;max-width:60ch}
-.phone{position:relative;border-radius:13.8%/6.5%;padding:clamp(6px,.72vw,10px);background:linear-gradient(150deg,#5b6b79,#101c27 32%,#1e2f3e 70%,#5d6f7e);box-shadow:0 0 0 1px #000,0 40px 80px -20px rgba(0,0,0,.85)}
-.phone img,.phone video,.phone .stack{border-radius:12%/5.6%;width:100%;height:auto;display:block;background:#06121e}
-.phone::after{content:"";position:absolute;top:3.1%;left:50%;width:25%;height:3.1%;translate:-50% 0;background:#000;border-radius:99px}
-.trio{position:relative;width:min(760px,94vw);margin:clamp(34px,5vh,60px) auto 0;height:clamp(420px,58vw,620px)}
-.trio .phone{position:absolute;width:38%}
-.trio .front{left:31%;top:0;z-index:2}
-.trio .left{left:1%;top:84px;transform:rotate(-7deg)}.trio .right{right:1%;top:84px;transform:rotate(7deg)}
-@media(max-width:560px){.trio{height:480px}.trio .phone{width:56%}.trio .front{left:22%}.trio .left{left:-17%}.trio .right{right:-17%}}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--bg));z-index:3;pointer-events:none}
+/* Cover: the road seen from above. Two fingers on it are the salute. */
+.cover{padding:0;display:grid}
+.cover .t{padding-top:22px;position:relative;z-index:2;pointer-events:none}
+h1{font-size:clamp(43px,12.4vw,92px);max-width:9.5em}
+.pad{position:relative;width:100%;height:clamp(330px,52svh,560px);margin-top:-14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;display:block}
+.pad>svg{position:absolute;inset:0;width:100%;height:100%}
+.pad .hand{inset:auto;left:50%;top:46%;width:min(44vw,210px);height:auto;aspect-ratio:1;translate:-50% -50%;fill:var(--text);opacity:0;scale:.7;rotate:14deg;filter:drop-shadow(0 14px 30px #000a)}
+.pad.hi .hand{animation:wave 2.6s cubic-bezier(.2,.9,.25,1) both}
+@keyframes wave{0%{opacity:0;scale:.6;rotate:26deg}14%{opacity:1;scale:1.06;rotate:-4deg}24%,78%{opacity:1;scale:1;rotate:0deg}100%{opacity:0;scale:.98;rotate:0deg}}
+.say{position:relative;z-index:2;display:grid;align-content:start;gap:6px;margin-top:-6px;min-height:62px}
+.say b{font:700 23px/1.2 var(--serif)}
+.cover .lead{margin-top:18px}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.store{flex:1 1 168px;max-width:230px;display:flex;align-items:center;gap:11px;background:var(--text);color:var(--bg);text-decoration:none;padding:0 16px;border-radius:6px;min-height:58px;transition:background-color .5s,color .5s}
+.store svg{width:25px;height:25px;flex:none}.store small{display:block;font-size:12px;line-height:1.2;opacity:.8}.store strong{display:block;white-space:nowrap;font-size:18px;line-height:1.15}
+.note{color:var(--muted);font-size:14px;margin-top:14px;max-width:44em}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
-.facts li{padding:30px 22px;border-left:1px solid var(--line)}.facts li:first-child{border:0;padding-left:0}
-.facts b{display:block;font:800 clamp(46px,5.6vw,76px)/.95 var(--num);color:var(--text)}
-.facts span{color:var(--soft);font-size:16px}
-@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts li{padding:22px 16px}.facts li:nth-child(odd){border-left:0;padding-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
+/* Map: the app's own, edge to edge */
+.map{position:relative;margin-top:28px;overflow:clip}.map img{width:100%;height:auto}
+.map::before,.map::after{content:"";position:absolute;inset:0 0 auto;height:16%;background:linear-gradient(var(--bg),transparent);pointer-events:none;transition:opacity .5s}
+.map::after{inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg))}
+.pin{position:absolute;width:64px;height:64px;translate:-50% -50%;border-radius:50%}
+.pin::after{content:"";position:absolute;inset:3px;border-radius:50%;border:3px solid var(--go);opacity:0}
+.pin[aria-pressed=true]::after{opacity:1;animation:ping 1.6s ease-out infinite}@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
+.who{position:relative;z-index:2;margin-top:-54px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;min-height:112px}
+.who i{grid-row:span 2;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:italic 600 27px var(--serif);background:#453c36;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--go);color:#f1f6fa}
+.who strong{font:700 24px/1.2 var(--serif)}.who p{grid-column:1/-1;margin-top:12px;font-size:19px;line-height:1.4}
 
-.band{padding-block:clamp(72px,9vw,130px)}
-.head{display:grid;gap:18px;max-width:760px}
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,8vw,120px);margin-top:20px}
-.side{position:sticky;top:max(84px,calc(50vh - 385px));height:min(770px,calc(100vh - 100px));display:grid;place-items:center;align-self:start}
-.side .phone{height:100%;width:auto;aspect-ratio:620/1300}
-.phone .stack{position:relative;height:100%;overflow:hidden}.phone .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateY(26px) scale(.985);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.stack img.on{opacity:1;transform:none}
-.chs{position:relative;padding-left:46px}
-.lane{position:absolute;left:0;top:14vh;bottom:14vh;width:22px;border-inline:2px solid var(--line)}
-.lane::before{content:"";position:absolute;inset:0;margin:auto;width:3px;background:repeating-linear-gradient(var(--text) 0 26px,transparent 26px 60px);opacity:.35}
-.lane i{position:absolute;left:50%;top:0;width:18px;height:18px;translate:-50% -50%;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px rgba(43,184,230,.22),0 34px 40px 12px rgba(200,236,250,.16)}
-.ch{min-height:86vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-block:40px}
-.ch>p{color:var(--soft);font-size:18px;max-width:50ch}
-.ch .tag{font:600 19px var(--serif);font-style:italic;color:var(--amber)}
-.ch dl{display:grid;margin-top:8px}.ch dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
-dt{font-weight:600}.ch dd{color:var(--muted)}
-.solo{display:none}
-@media(max-width:940px){.story{grid-template-columns:1fr}.side,.lane{display:none}.chs{padding-left:0}.ch{min-height:0;padding-block:46px;border-top:1px solid var(--line)}.solo{display:block;width:min(290px,76vw);margin:22px auto 0}}
-@media(max-width:480px){.ch dl div{grid-template-columns:1fr;gap:2px}}
+/* Today's score */
+.score{display:flex;align-items:flex-end;gap:18px;margin-top:26px}
+.score .n{font-size:clamp(190px,58vw,360px);line-height:.76;letter-spacing:-.02em;color:var(--c,var(--accent));transition:color .4s}
+.score p{padding-bottom:4px}.score strong{display:block;font:700 clamp(26px,7vw,44px)/1.1 var(--serif)}
+.segs{display:flex;gap:5px;margin-top:30px}.segs i{flex:1;height:5px;background:var(--line);transition:background-color .3s}.segs i.on{background:var(--c,var(--accent))}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{min-height:46px;padding:0 15px;border:1px solid var(--strong);border-radius:4px;font-weight:600;font-size:16px}
+.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:transparent}
 
-.replay{position:relative;background:linear-gradient(180deg,var(--bg),#06283d 40%,#07395a 70%,var(--bg));overflow:clip}
-.replay .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,90px);align-items:center}
-.replay .phone{width:min(330px,80vw);margin-inline:auto}
-.replay .txt{display:grid;gap:20px}
-.pts{display:grid;gap:0;margin-top:6px}.pts li{padding:14px 0;border-top:1px solid rgba(241,246,250,.18);color:var(--soft)}.pts b{color:var(--text);font-weight:600}
-@media(max-width:860px){.replay .wrap{grid-template-columns:1fr}}
+/* 3D flight */
+.fly img{width:100%;height:auto;margin-top:26px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.fly .k{margin-top:8px}
 
-.signs{margin-block:48px 64px;display:grid;gap:16px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.row{display:flex;width:max-content;animation:go 95s linear infinite}.row.r1{animation-direction:reverse;animation-duration:115s}.row.r2{animation-duration:105s}
-.signs:hover .row{animation-play-state:paused}
-.row ul{display:flex;gap:16px;padding-right:16px}
-@keyframes go{to{transform:translateX(-50%)}}
-.sign{background:var(--sign);border-radius:7px;padding:15px 20px 13px;color:#fff6ea;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #f3e6d4;white-space:nowrap;min-width:170px}
-.sign small{display:block;font-size:14px;line-height:1.3;opacity:.9}.sign b{display:block;font:700 24px/1.15 var(--serif)}.sign span{font:800 21px/1.2 var(--num);letter-spacing:.02em}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
-.three figure{display:grid;gap:22px;align-content:start}.three .phone{width:min(270px,100%);margin-inline:auto}
-.three h3{font-size:25px;margin-bottom:8px}.three figcaption p{color:var(--soft)}
-@media(max-width:820px){.three{grid-template-columns:1fr;gap:54px}.three .phone{width:min(270px,76vw)}}
+/* The 81 passes as one skyline */
+.ridge{position:relative;margin-top:34px;height:clamp(210px,54vw,360px)}
+.ridge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.ridge path{vector-effect:non-scaling-stroke}
+.ridge span{position:absolute;left:0;font:500 12px/1 var(--mono);color:var(--muted);translate:0 -17px}
+.ridge input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ridge:focus-within{outline:2px solid var(--text);outline-offset:4px}
+.sg{display:flex;align-items:stretch;gap:14px;margin-top:20px;flex-wrap:wrap}
+.sign{flex:1 1 230px;max-width:380px;background:var(--sign);color:#fff6ea;border-radius:7px;padding:17px 20px 15px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #f3e6d4;min-height:124px;transition:filter .3s}
+.sign small{display:block;font-size:15px;line-height:1.3}.sign b{display:block;font:700 clamp(25px,7.4vw,32px)/1.12 var(--serif)}.sign span{font:800 25px/1.25 var(--num)}
+.done{flex:1 1 140px;max-width:240px;display:grid;align-content:space-between;gap:12px}.done .n{font-size:54px}.done .n small{font:italic 600 21px var(--serif);color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:6px;padding:0 18px;font-weight:600;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);transition:transform .15s}.btn:active{transform:scale(.975)}
+.btn.on{background:var(--accent);color:var(--onAccent)}
+.all{margin-top:22px}.all ul{columns:2 150px;column-gap:26px;padding-top:12px}.all li{break-inside:avoid;padding:6px 0;font-size:15px}.all li span{color:var(--muted);font:500 12px var(--mono);white-space:nowrap}
 
-.safe{background:#9f1f15;color:#fff}
-.safe .lead,.safe p{color:#ffe7e2}
-.safe .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,80px);align-items:center}
-.duo{display:flex;justify-content:center;gap:0}.duo .phone{width:min(230px,42vw)}.duo .phone+.phone{margin:52px 0 -30px -34px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,90px);counter-reset:s}
-.steps li{border-top:3px solid #fff;padding:20px 22px 0 0;position:relative}
-.steps li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:#fff}
-.steps b{display:block;font:800 44px/1 var(--num);margin-bottom:8px}.steps strong{font-size:18px}
-.steps p{font-size:16px;margin-top:4px}
-.safe .foot{margin-top:44px;font-weight:600;color:#fff}
-@media(max-width:860px){.safe .top{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:3px solid #fff;padding:0 0 30px 26px}.steps li::before{top:4px;left:-10px}.duo{padding-bottom:30px}}
+/* Ticket */
+.ticket{display:grid;grid-template-columns:104px 1fr;margin-top:30px;background:var(--panel2);border-radius:6px;-webkit-mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;transition:background-color .5s}
+.ticket>div{padding:24px 20px 20px}.stub{text-align:center;border-right:2px dashed var(--strong);padding-inline:6px!important}.stub .n{font-size:66px;margin:8px 0 6px}.stub .n+.k+.n{font-size:30px;margin-top:22px}
+.ticket h3{font:700 clamp(27px,7.6vw,40px)/1.1 var(--serif);margin:8px 0 10px}.ticket .go{margin-top:28px;display:flex;justify-content:space-between;gap:10px}
+.stamp{position:absolute;right:14px;top:50%;font:800 38px/1 var(--num);color:var(--go);border:4px solid;border-radius:6px;padding:9px 13px 7px;rotate:-11deg;opacity:0;pointer-events:none;background:color-mix(in srgb,var(--panel2) 80%,transparent)}
+.tk{position:relative;max-width:640px}.tk.in .stamp{animation:st .45s cubic-bezier(.2,1.5,.4,1) forwards}@keyframes st{from{opacity:0;scale:1.9}to{opacity:1;scale:1}}
+.under{color:var(--muted);margin-top:24px;max-width:36em}
 
-.priv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
-.demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.demo svg{display:block;width:100%;height:auto;background:#0a2436}
-.ctl{padding:20px 22px 24px;display:grid;gap:10px}.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.ctl output{font:800 30px/1 var(--num);color:var(--amber)}
-input[type=range]{width:100%;height:44px;accent-color:var(--amber);margin:0;cursor:pointer}
-.ctl p{font-size:15px;color:var(--muted)}
-@media(max-width:860px){.priv .wrap{grid-template-columns:1fr}}
+/* The bike, as a magazine cover */
+.mag{position:relative;padding:0;margin-top:clamp(80px,20vw,150px);display:grid;overflow:hidden}
+.mag>*{grid-area:1/1}.mag img{width:100%;height:min(132vw,92svh);object-fit:cover;object-position:56% 50%}
+.mag::after{content:"";grid-area:1/1;background:linear-gradient(color-mix(in srgb,#06121e 58%,transparent),transparent 36%,transparent 52%,#06121ee6)}
+.mag .w{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:26px 24px;color:#f1f6fa}
+.mag h2{font-size:clamp(46px,14.6vw,120px);letter-spacing:-.03em;line-height:.94}
+.mag ul{display:grid;gap:10px;justify-items:start}.mag li{font-size:16px}.mag li b{font:800 31px/1 var(--num);margin-right:7px}
 
-.looks{background:var(--tb,#06121e);transition:background .5s;border-block:1px solid var(--line)}
-.looks .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(36px,8vw,120px);align-items:center}.looks .phone{width:min(330px,78vw);margin-inline:auto}
-.tints{display:grid;gap:10px;margin-top:12px;max-width:420px}
-.tints button{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;align-items:center;text-align:left;font:600 18px var(--sans);color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;min-height:64px}
-.tints i{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgba(255,255,255,.18)}.tints small{font:400 15px var(--sans);color:var(--soft)}
-.tints button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
-@media(max-width:860px){.looks .wrap{grid-template-columns:1fr}}
+/* A fall, second by second */
+.fall{margin-top:34px;border-left:3px solid var(--strong);padding-left:22px;display:grid;gap:34px;position:relative}
+.fall li{position:relative}.fall li::before{content:"";position:absolute;left:-31px;top:13px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--strong);transition:.3s}
+.fall li.on::before{background:var(--warn);border-color:var(--warn)}
+.fall .n{font-size:64px;display:block}.fall li:last-child .n{color:var(--warn)}.fall strong{display:block;margin-top:8px;font-size:19px}.fall p{color:var(--muted)}
+.leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);max-width:42em}.leg b{color:var(--text)}
 
-.jump{position:sticky;top:66px;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin-top:34px;border-bottom:1px solid var(--line);scrollbar-width:none}
-.jump a{flex:none;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:10px 15px;font-size:15px}.jump a:hover,.jump a.on{background:var(--text);color:var(--ink)}
-.grp{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 50px;padding-block:44px;border-bottom:1px solid var(--line);scroll-margin-top:130px}
-.grp h3{font-size:32px}.grp ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.grp h4{font-size:17px;font-weight:600;margin-bottom:4px}.grp h4 em{font:400 13px var(--sans);color:var(--ink);background:var(--soft);border-radius:4px;padding:2px 7px;margin-left:9px;white-space:nowrap}
-.grp p{color:var(--muted);font-size:16px}
-@media(max-width:860px){.grp{grid-template-columns:1fr}}@media(max-width:560px){.grp ul{grid-template-columns:1fr;gap:22px}}
+/* Privacy */
+.area{margin-top:28px;background:var(--panel);border-radius:6px;overflow:hidden;transition:background-color .5s}.area svg{width:100%;height:auto}
+.rng{display:flex;align-items:center;gap:18px;margin-top:16px}.rng .n{font-size:46px;min-width:2.6em}
+input[type=range].r{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:none;margin:0}
+.r::-webkit-slider-runnable-track{height:5px;background:var(--strong);border-radius:3px}.r::-moz-range-track{height:5px;background:var(--strong);border-radius:3px}
+.r::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:29px;margin-top:-12px;border-radius:15px;background:var(--text)}.r::-moz-range-thumb{border:0;width:44px;height:29px;border-radius:15px;background:var(--text)}
 
-.faq{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:30px 60px}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:18px;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:400;color:var(--amber)}details[open] summary::after{content:"\2212"}
-details p{padding:0 40px 22px 0;color:var(--soft);max-width:64ch}
-@media(max-width:860px){.faq{grid-template-columns:1fr}}
+/* Themes repaint the page */
+.tints{margin-top:28px}.tints button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:68px;padding:0 var(--pad);background:var(--b);color:var(--t);text-align:left}
+.tints strong{font:700 25px var(--serif)}.tints i{width:30px;height:30px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 var(--a);transition:.3s}.tints [aria-pressed=true] i{box-shadow:0 0 0 4px var(--b),0 0 0 7px var(--a)}
 
-.dl{text-align:center;position:relative;overflow:clip;isolation:isolate;padding-top:min(56vw,860px)!important;background:#010b16}
-.dl .art{position:absolute;inset:0 0 auto;z-index:-2;width:100%;height:min(56.3vw,900px);object-fit:cover}
-.dl::before{content:"";position:absolute;inset:0 0 auto;height:min(56.4vw,901px);z-index:-1;background:linear-gradient(var(--bg),rgba(6,18,30,0) 14%,rgba(1,11,22,0) 72%,#010b16)}
-@media(max-width:700px){.dl{padding-top:92vw!important}.dl .art,.dl::before{height:94vw}}
-.dl h2{font-size:clamp(42px,6.4vw,84px)}.dl p{margin:16px auto 28px;max-width:46ch;font-size:19px}
-.dl .note{margin-bottom:0}
-footer{padding:34px 0 50px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
-footer a{color:var(--soft);text-decoration:none;margin-right:20px;display:inline-block;padding:8px 0}footer a:hover{color:var(--amber)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{animation:none}.stack img{transition:none}}
-/* invite / live-share view (same look as before) */
-#app{max-width:520px;margin:0 auto;padding:32px 16px 48px}
-#app h1{font:700 36px/1.1 var(--serif);margin:6px 0 8px}
+.list{margin-top:26px;border-top:1px solid var(--strong)}
+details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:62px;padding:10px 0;cursor:pointer;list-style:none;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}summary span{font:700 24px var(--serif)}summary i{font:500 13px var(--mono);color:var(--muted)}
+summary::after{content:"+";font:400 27px/1 var(--sans);color:var(--accent);margin-left:auto}summary i{order:2;min-width:1.4em;text-align:right}details[open]>summary::after{content:"–"}
+details ul,details p{padding-bottom:22px}details p{color:var(--muted);max-width:44em}.list li{padding:9px 0}.list li b{display:block;font-weight:600}.list li p{padding:0}.list em{font:500 11px var(--mono);color:var(--muted);margin-left:8px}
+
+.end img{width:100%;height:104vw;object-fit:cover;object-position:51% 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 70%,transparent);mask:linear-gradient(transparent,#000 16%,#000 70%,transparent)}.end .w{margin-top:-34px;position:relative;padding-bottom:44px}
+footer{color:var(--muted);font-size:15px;padding:8px 0 calc(30px + env(safe-area-inset-bottom))}footer nav{display:flex;flex-wrap:wrap;column-gap:24px}footer a{color:var(--text);display:flex;align-items:center;min-height:44px}
+
+@media(min-width:900px){
+  h2{font-size:clamp(44px,4.8vw,72px)}section{padding-top:170px}
+  .cover{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);width:min(1160px,100% - 40px);margin-inline:auto;min-height:calc(100svh - 60px);max-height:900px;grid-template-rows:auto 1fr}
+  .cover .w{width:100%}.cover .t{grid-area:1/1;padding-top:5vh}.pad{grid-area:1/2/3/3;height:100%;width:auto;margin:0 min(0px,(1160px - 100vw)/2) 0 0;-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)}.cover .c{grid-area:2/1;padding-top:44px}h1{font-size:clamp(50px,5.3vw,78px)}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 90px;align-items:center}
+  .two.x>:first-child{order:2}
+  #mappa{display:grid;grid-template-columns:1fr min(50vw,680px);align-items:center;column-gap:60px;padding-left:max(20px,calc((100vw - 1160px)/2))}#mappa .w{width:auto;margin:0}#mappa .map{grid-area:1/2/3/3;margin:0}#mappa .who{margin-top:34px;align-self:start}#mappa .w:first-child{align-self:end}
+  .fly{display:grid;grid-template-columns:min(48vw,680px) 1fr;column-gap:80px;align-items:center;padding-right:max(20px,calc((100vw - 1160px)/2))}.fly img{grid-area:1/1/3/2;margin:0;max-height:92vh;object-fit:cover}.fly .w{width:auto;margin:0}.fly .w:first-child{grid-area:1/2;align-self:end}.fly .w:last-child{grid-area:2/2;align-self:start}
+  .mag img{height:min(100vh,860px);object-position:50% 58%}.mag .w{padding-block:60px 50px}.mag ul{grid-auto-flow:column;gap:44px}
+  .score .n{font-size:min(23vw,340px)}.score strong{font-size:clamp(24px,2.9vw,44px)}
+  .fall{border-left:0;border-top:3px solid var(--strong);padding:34px 0 0;grid-template-columns:repeat(4,1fr);gap:34px}.fall li::before{left:0;top:-43px}.fall .n{font-size:clamp(56px,6.2vw,84px)}
+  .tints{display:grid;grid-template-columns:repeat(5,1fr);width:min(1160px,100% - 40px);margin-inline:auto}.tints button{height:210px;flex-direction:column;align-items:flex-start;padding:24px}
+  .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:80px}.col .list{margin-top:0}
+  .all ul{columns:4}
+  .end{display:grid;grid-template-columns:max(20px,calc((100vw - 1160px)/2)) minmax(0,500px) 1fr;align-items:center}.end img{grid-area:1/2/2/4;height:760px;object-position:50% 0;margin-left:200px;width:calc(100% - 200px);-webkit-mask:linear-gradient(transparent,#000 16%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 16%,#000 70%,transparent),linear-gradient(90deg,transparent,#000 30%);mask-composite:intersect}.end .w{grid-area:1/2;width:auto;margin:0;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Invites and live link */
+#app{max-width:520px;margin:0 auto;padding:32px 20px 48px}
+#app h1{font-size:38px;margin:6px 0 8px}#app p{margin:14px 0}
 #app .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;margin:18px 0}
-#app .btn{display:block;text-align:center;background:var(--amber);color:#140c08;font-weight:700;padding:14px;border-radius:6px;text-decoration:none;margin-top:12px}
-#app .ghost{background:transparent;color:var(--amber);border:1px solid var(--amber)}
-#app .code{font:700 28px var(--mono);letter-spacing:2px;color:var(--amber)}
-#app .sosbox{background:var(--warn);color:#fff;padding:14px 16px;border-radius:6px;font-weight:700}
+#app .btn{background:var(--accent);color:var(--onAccent);text-decoration:none;margin-top:12px}
+#app .ghost{background:transparent;color:var(--accent)}
+#app .code{font:700 28px var(--mono);letter-spacing:2px;color:var(--accent)}
+#app .sosbox{background:var(--warn);color:#1a0503;padding:14px 16px;border-radius:6px;font-weight:600}
 #app iframe{width:100%;height:320px;border:0;border-radius:6px}
-#app .back{display:inline-block;margin-bottom:18px;font:13px var(--mono);text-decoration:none}
-
+#app .back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 </style>
 </head>
 <body>
 <div id="landing">
-<a class="skip" href="#cosa">Vai al contenuto</a>
-<nav id="nav"><div class="wrap">
-  <a class="brand" href="#top"><img src="assets/icon.png?3" alt="" width="34" height="34">Biker Wave</a>
-  <div class="links"><a href="#cosa">Cosa fa</a><a href="#rivivi">Rivivi in 3D</a><a href="#passi">Passi</a><a href="#sicurezza">Sicurezza</a><a href="#temi">Temi</a><a href="#funzioni">Funzioni</a><a class="pill" href="#scarica">Scarica</a></div>
-</div></nav>
+<header><div class="w"><a class="lock" href="#top"><svg viewBox="13.28 10.1 62.91 62.91" aria-hidden="true"><path d="M13.50,70.41C13.51,70.30 13.53,70.18 13.54,70.07C13.86,68.94 15.32,66.17 15.88,64.94C17.22,62.03 18.56,59.12 19.92,56.22C20.57,54.82 21.16,53.33 21.95,52.00C22.19,51.60 22.46,51.18 22.76,50.82C25.41,47.61 33.32,45.16 37.39,45.52C39.80,45.73 42.19,46.61 44.46,47.39C47.28,48.36 52.49,50.13 53.91,52.93C54.21,53.54 54.37,54.21 54.38,54.89C54.42,57.02 51.29,63.25 49.84,64.85C49.45,65.26 49.04,65.63 48.55,65.92C47.67,66.44 45.87,66.88 44.85,66.71C44.74,66.67 44.64,66.63 44.54,66.59C45.23,64.77 47.88,59.33 47.39,57.66C47.15,56.83 46.58,56.34 45.88,55.88C44.53,55.01 36.43,52.78 34.80,52.82C34.04,52.84 33.29,53.00 32.60,53.35C31.20,54.04 27.61,58.00 26.07,59.34C24.39,60.82 22.61,62.19 20.80,63.50C19.81,64.22 18.70,64.87 17.78,65.68C17.62,65.84 17.45,66.00 17.29,66.17C23.40,63.81 28.58,61.98 35.26,61.86C36.35,61.85 37.53,61.78 38.62,61.94C38.81,61.99 38.99,62.03 39.18,62.07C36.14,62.83 33.01,63.40 29.96,64.19C23.77,65.77 19.20,67.64 13.50,70.41ZM52.88,66.51C52.89,66.40 52.91,66.29 52.92,66.18C53.15,65.48 53.93,64.35 54.30,63.64C55.52,61.31 58.23,56.64 57.82,54.06C57.61,52.71 56.71,51.70 55.94,50.68C58.06,51.20 62.82,52.31 64.25,53.94C64.96,54.76 65.25,55.75 65.20,56.82C65.12,58.67 63.02,62.80 61.76,64.16C61.16,64.79 60.42,65.34 59.63,65.70C57.59,66.64 55.06,66.51 52.88,66.51ZM48.21,45.53C48.25,45.38 48.30,45.23 48.34,45.08C48.78,44.13 49.58,43.26 50.17,42.40C52.22,39.43 54.31,36.50 56.39,33.55C58.65,30.35 60.90,27.13 63.24,23.98C63.95,23.01 64.63,22.02 65.40,21.09C66.18,20.16 67.02,19.17 68.05,18.50C70.09,17.16 73.37,16.86 75.14,18.84C76.24,20.08 76.29,21.87 75.80,23.38C75.65,23.85 75.36,24.35 75.12,24.78C74.12,26.55 72.87,28.21 71.74,29.89C69.52,33.18 67.30,36.46 65.08,39.75C63.56,42.01 62.05,44.27 60.53,46.53C59.91,47.45 59.37,48.48 58.67,49.33C58.53,49.47 58.39,49.61 58.25,49.75C56.21,48.86 54.16,47.91 52.08,47.09C51.03,46.67 49.41,46.23 48.48,45.73C48.39,45.67 48.30,45.60 48.21,45.53ZM30.37,44.87C30.38,44.76 30.39,44.65 30.41,44.54C30.67,43.51 31.60,41.84 32.06,40.80C33.91,36.62 35.77,32.46 37.67,28.31C38.92,25.57 40.16,22.84 41.42,20.11C41.94,19.00 42.40,17.81 43.00,16.74C43.51,15.85 44.11,14.95 44.89,14.27C46.52,12.86 48.86,12.18 50.93,12.95C52.35,13.48 53.44,14.58 53.77,16.09C53.95,16.94 53.80,17.88 53.64,18.72C53.42,19.93 52.99,21.13 52.64,22.30C52.01,24.45 51.34,26.60 50.67,28.74C49.04,34.04 47.46,39.43 45.59,44.62C41.91,43.66 38.19,42.12 34.34,43.23C32.98,43.62 31.64,44.31 30.37,44.87Z"/></svg>Biker Wave</a><a class="get" id="get" href="#scarica">Scarica</a></div></header>
+<main id="top">
 
-<header class="hero" id="top">
-  <canvas id="road" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <h1>Quando incroci una moto, abbassi due dita.</h1>
-    <p class="lead">Biker Wave parte da quel saluto. Trovi chi è in sella vicino a te, esci in gruppo, collezioni i passi e torni a casa più sicuro.</p>
-    <div class="stores" data-stores></div>
-    <p class="note" data-note></p>
-  </div>
-  <div class="trio"><div class="phone left"><img src="assets/app/home.webp" alt="Schermata Oggi con indice di guida" width="620" height="1347" decoding="async"></div><div class="phone front"><img src="assets/app/map.webp" alt="Mappa con i motociclisti in sella" width="620" height="1347" decoding="async"></div><div class="phone right"><img src="assets/app/pass.webp" alt="Scheda del Passo dello Stelvio" width="620" height="1347" decoding="async"></div></div>
-</header>
-
-<div class="wrap"><ul class="facts">
-  <li><b>81</b><span>passi e salite da conquistare</span></li>
-  <li><b>30 s</b><span>per rispondere dopo una caduta, poi scatta l’allarme</span></li>
-  <li><b>1–20 km</b><span>l’area dietro cui nascondi la tua posizione</span></li>
-  <li><b>0 €</b><span>niente abbonamenti, niente pubblicità</span></li>
-</ul></div>
-
-<main>
-<section class="band" id="cosa"><div class="wrap">
-  <div class="head"><h2>Dal primo caffè all’ultimo tornante.</h2><p class="lead">Sette momenti in sella, sette schermate. Le immagini vengono dall’app, con l’account demo.</p></div>
-  <div class="story">
-    <div class="chs"><div class="lane" aria-hidden="true"><i id="dot"></i></div><article class="ch" data-i="0"><p class="tag">Oggi</p><h3>Apri l’app e sai già se è giornata.</h3><p>Vento, temperatura e luce diventano un voto da 0 a 10. Sotto trovi chi è pronto a uscire adesso, la prossima uscita e il passo più vicino che ancora ti manca.</p><dl><div><dt>Indice di guida</dt><dd>da «Giornata perfetta» a «Oggi no», calcolato sul meteo della tua zona</dd></div><div><dt>Ore di luce</dt><dd>a che ora fa buio, per non rientrare al freddo</dd></div><div><dt>Mettiti in sella</dt><dd>un tocco e chi è vicino sa che sei libero per un giro</dd></div></dl><div class="phone solo"><img src="assets/app/home.webp" alt="Oggi: meteo, indice di guida e motociclisti in sella" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="1"><p class="tag">Mappa</p><h3>Sulla mappa c’è solo chi è in sella.</h3><p>Niente moto ferme in garage: vedi chi è disponibile in questo momento, con il suo messaggio. Accanto ci sono i percorsi della community, i ritrovi e i punti panoramici.</p><dl><div><dt>Livelli a scelta</dt><dd>motociclisti, percorsi, uscite, luoghi, benzinai e officine</dd></div><div><dt>Percorsi con meteo</dt><dd>controlli il tempo lungo la strada prima di partire e scarichi il GPX</dd></div><div><dt>Un’area, non un punto</dt><dd>la posizione resta approssimativa, a meno che uno scelga di mostrare quella precisa</dd></div></dl><div class="phone solo"><img src="assets/app/map.webp" alt="Mappa con solo i motociclisti in sella" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="2"><p class="tag">Giro</p><h3>Registra il giro. Il telefono resta in tasca.</h3><p>Premi Avvia e guida: la traccia continua a schermo spento, con pausa e ripresa. Se il telefono si spegne, il giro interrotto si recupera.</p><dl><div><dt>Autonomia</dt><dd>quanta strada fai ancora con la benzina che hai, e un avviso in riserva</dd></div><div><dt>Check prima di partire</dt><dd>gomme, luci, catena, documenti: un minuto e via</dd></div><div><dt>Segui il mio giro</dt><dd>un link per chi ti aspetta: si apre nel browser, senza app</dd></div></dl><div class="phone solo"><img src="assets/app/record.webp" alt="Schermata Giro, pronta a partire" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="3"><p class="tag">Incroci</p><h3>Ritrova chi hai salutato per strada.</h3><p>Vi siete incrociati su un tornante e vi siete salutati. Se tutti e due registravate il giro e avete attivato Incrociati, l’app vi fa ritrovare.</p><dl><div><dt>Cerca per luogo e ora</dt><dd>una rotonda, un passo, un semaforo: tocchi il punto e scegli l’orario</dd></div><div><dt>Saluto a due dita</dt><dd>se l’altro ricambia siete amici e potete scrivervi</dd></div><div><dt>Codice QR</dt><dd>siete fermi allo stesso bar? Uno mostra il codice, l’altro lo inquadra</dd></div></dl><div class="phone solo"><img src="assets/app/m_crossed.webp" alt="Incrociati: chi hai incontrato durante i tuoi giri" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="4"><p class="tag">Uscite</p><h3>L’uscita sta tutta in un biglietto.</h3><p>Giorno, ora, ritrovo, percorso e meteo. Mandi il link nel gruppo: chi non ha l’app vede l’invito nel browser e lo aggiunge al calendario.</p><dl><div><dt>Ci sono, forse, non posso</dt><dd>sai quanti siete senza contare i messaggi</dd></div><div><dt>Gruppo dal vivo</dt><dd>chi condivide la posizione vede gli altri, e un avviso segnala chi resta indietro</dd></div><div><dt>Giro al volo</dt><dd>«esco adesso, chi viene?»: avvisi chi è nel raggio e l’invito sparisce da solo</dd></div></dl><div class="phone solo"><img src="assets/app/m_ride.webp" alt="Il biglietto di un’uscita di gruppo" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="5"><p class="tag">Club</p><h3>Il tuo motoclub, senza dieci chat.</h3><p>Uscite, chat e iscritti in un posto solo. Il fondatore nomina amministratori e moderatori, e si decide insieme.</p><dl><div><dt>Sondaggi</dt><dd>dove si va, a che ora, che pizza</dd></div><div><dt>Obiettivi di passi</dt><dd>un traguardo che il club raggiunge insieme</dd></div><div><dt>Chat e vocali</dt><dd>un messaggio vocale quando hai i guanti</dd></div></dl><div class="phone solo"><img src="assets/app/m_club.webp" alt="Pagina di un motoclub" width="620" height="1347" loading=lazy decoding="async"></div></article><article class="ch" data-i="6"><p class="tag">Garage</p><h3>La moto tiene il conto da sola.</h3><p>Ogni moto ha la sua foto, che gli altri vedono sul tuo profilo. Ogni giro aggiunge i chilometri a quella giusta. Dal tuo ritmo l’app stima quando arriverà il tagliando e te lo ricorda.</p><dl><div><dt>Scadenze</dt><dd>assicurazione, revisione, bollo, tagliando: promemoria una settimana prima e il giorno stesso</dd></div><div><dt>Il pieno</dt><dd>segni quando fai benzina e l’autonomia riparte</dd></div><div><dt>I tuoi numeri</dt><dd>chilometri al mese, giorni preferiti, record e settimane di fila</dd></div></dl><div class="phone solo"><img src="assets/app/bike.webp" alt="La scheda di una moto nel garage" width="620" height="1347" loading=lazy decoding="async"></div></article></div>
-    <div class="side" aria-hidden="true"><div class="phone"><div class="stack" id="stack"><img src="assets/app/home.webp" alt="" width="620" height="1347" loading="lazy" decoding="async" class=on><img src="assets/app/map.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"><img src="assets/app/record.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"><img src="assets/app/m_crossed.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"><img src="assets/app/m_ride.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"><img src="assets/app/m_club.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"><img src="assets/app/bike.webp" alt="" width="620" height="1347" loading="lazy" decoding="async"></div></div></div>
-  </div>
-</div></section>
-
-<section class="band replay" id="rivivi"><div class="wrap">
-  <div class="txt"><h2>Rivivi il giro dall’alto.</h2>
-    <p class="lead">Quando torni a casa, il giro riparte da solo: la telecamera segue la tua traccia sopra le montagne vere, e su ogni passo conquistato compare il suo cartello.</p>
-    <ul class="pts"><li><b>Vai dove vuoi.</b> Trascini il cursore e torni su quel tornante.</li><li><b>Velocità doppia.</b> Per i giri da trecento chilometri.</li><li><b>Prima di partire.</b> Anche ogni passo ha la sua vista in 3D.</li><li><b>Da condividere.</b> Una scheda con mappa e numeri per le tue storie.</li></ul></div>
-  <div class="phone"><video id="vid" src="assets/app/rivivi.mp4" poster="assets/app/rivivi.webp" width="480" height="1042" muted loop playsinline preload="none" aria-label="Il replay in 3D di un giro sopra le montagne"></video></div>
-</div></section>
-
-<section class="band" id="passi">
-  <div class="wrap head" style="max-width:min(1180px,100% - 40px)"><h2>Ottantuno cartelli marroni. Quanti sono tuoi?</h2><p class="lead">Un passo entra nella collezione solo se ci arrivi, con un giro registrato che passa dalla cima. Dallo Stelvio all’Etna, dal Muraglione al Blockhaus.</p></div>
-  <div class="signs"><div class="row r0"><ul><li class="sign"><small>Passo dello</small><b>Stelvio</b><span>2757 m</span></li><li class="sign"><small>Passo del</small><b>Foscagno</b><span>2291 m</span></li><li class="sign"><small>Passo</small><b>San Marco</b><span>1985 m</span></li><li class="sign"><small>Passo di</small><b>Crocedomini</b><span>1892 m</span></li><li class="sign"><small>Madonna del</small><b>Ghisallo</b><span>754 m</span></li><li class="sign"><small>Passo di</small><b>Valcava</b><span>1336 m</span></li><li class="sign"><small>Passo</small><b>Gardena</b><span>2121 m</span></li><li class="sign"><small>Passo</small><b>Campolongo</b><span>1875 m</span></li><li class="sign"><small>Passo</small><b>San Pellegrino</b><span>1918 m</span></li><li class="sign"><small>Passo di</small><b>Lavazè</b><span>1808 m</span></li><li class="sign"><small>Passo delle</small><b>Erbe</b><span>1987 m</span></li><li class="sign"><small>Passo di</small><b>Pennes</b><span>2211 m</span></li><li class="sign"><small>Passo</small><b>Giau</b><span>2236 m</span></li><li class="sign"><small>Passo</small><b>Tre Croci</b><span>1805 m</span></li><li class="sign"><small>Passo</small><b>Staulanza</b><span>1766 m</span></li><li class="sign"><small>Colle del</small><b>Gran San Bernardo</b><span>2469 m</span></li><li class="sign"><small>Colle del</small><b>Nivolet</b><span>2612 m</span></li><li class="sign"><small>Colle del</small><b>Moncenisio</b><span>2083 m</span></li><li class="sign"><small>Colle della</small><b>Lombarda</b><span>2350 m</span></li><li class="sign"><small>Passo del</small><b>Maloja</b><span>1815 m</span></li><li class="sign"><small>Passo del</small><b>Lucomagno</b><span>1914 m</span></li><li class="sign"><small>Passo della</small><b>Cisa</b><span>1041 m</span></li><li class="sign"><small>Passo di</small><b>Croce Arcana</b><span>1669 m</span></li><li class="sign"><small>Passo del</small><b>Giogo</b><span>882 m</span></li><li class="sign"><small>Campo</small><b>Imperatore</b><span>2130 m</span></li><li class="sign"><small>Passo del</small><b>Bracco</b><span>615 m</span></li><li class="sign"><small>Passo dei</small><b>Giovi</b><span>472 m</span></li></ul><ul aria-hidden="true"><li class="sign"><small>Passo dello</small><b>Stelvio</b><span>2757 m</span></li><li class="sign"><small>Passo del</small><b>Foscagno</b><span>2291 m</span></li><li class="sign"><small>Passo</small><b>San Marco</b><span>1985 m</span></li><li class="sign"><small>Passo di</small><b>Crocedomini</b><span>1892 m</span></li><li class="sign"><small>Madonna del</small><b>Ghisallo</b><span>754 m</span></li><li class="sign"><small>Passo di</small><b>Valcava</b><span>1336 m</span></li><li class="sign"><small>Passo</small><b>Gardena</b><span>2121 m</span></li><li class="sign"><small>Passo</small><b>Campolongo</b><span>1875 m</span></li><li class="sign"><small>Passo</small><b>San Pellegrino</b><span>1918 m</span></li><li class="sign"><small>Passo di</small><b>Lavazè</b><span>1808 m</span></li><li class="sign"><small>Passo delle</small><b>Erbe</b><span>1987 m</span></li><li class="sign"><small>Passo di</small><b>Pennes</b><span>2211 m</span></li><li class="sign"><small>Passo</small><b>Giau</b><span>2236 m</span></li><li class="sign"><small>Passo</small><b>Tre Croci</b><span>1805 m</span></li><li class="sign"><small>Passo</small><b>Staulanza</b><span>1766 m</span></li><li class="sign"><small>Colle del</small><b>Gran San Bernardo</b><span>2469 m</span></li><li class="sign"><small>Colle del</small><b>Nivolet</b><span>2612 m</span></li><li class="sign"><small>Colle del</small><b>Moncenisio</b><span>2083 m</span></li><li class="sign"><small>Colle della</small><b>Lombarda</b><span>2350 m</span></li><li class="sign"><small>Passo del</small><b>Maloja</b><span>1815 m</span></li><li class="sign"><small>Passo del</small><b>Lucomagno</b><span>1914 m</span></li><li class="sign"><small>Passo della</small><b>Cisa</b><span>1041 m</span></li><li class="sign"><small>Passo di</small><b>Croce Arcana</b><span>1669 m</span></li><li class="sign"><small>Passo del</small><b>Giogo</b><span>882 m</span></li><li class="sign"><small>Campo</small><b>Imperatore</b><span>2130 m</span></li><li class="sign"><small>Passo del</small><b>Bracco</b><span>615 m</span></li><li class="sign"><small>Passo dei</small><b>Giovi</b><span>472 m</span></li></ul></div><div class="row r1"><ul><li class="sign"><small>Passo di</small><b>Gavia</b><span>2652 m</span></li><li class="sign"><small>Passo d’</small><b>Eira</b><span>2208 m</span></li><li class="sign"><small>Passo dell’</small><b>Aprica</b><span>1176 m</span></li><li class="sign"><small>Passo</small><b>Maniva</b><span>1664 m</span></li><li class="sign"><small>Colle di</small><b>Balisio</b><span>723 m</span></li><li class="sign"><small>Passo del</small><b>Penice</b><span>1149 m</span></li><li class="sign"><small>Passo</small><b>Sella</b><span>2244 m</span></li><li class="sign"><small>Passo</small><b>Fedaia</b><span>2057 m</span></li><li class="sign"><small>Passo di</small><b>Costalunga</b><span>1745 m</span></li><li class="sign"><small>Passo</small><b>Manghen</b><span>2047 m</span></li><li class="sign"><small>Passo</small><b>Furcia</b><span>1789 m</span></li><li class="sign"><small>Passo del</small><b>Rombo</b><span>2474 m</span></li><li class="sign"><small>Passo</small><b>Falzarego</b><span>2105 m</span></li><li class="sign"><small>Passo</small><b>Cimabanche</b><span>1530 m</span></li><li class="sign"><small>Monte</small><b>Grappa</b><span>1745 m</span></li><li class="sign"><small>Colle del</small><b>Piccolo San Bernardo</b><span>2188 m</span></li><li class="sign"><small>Colle delle</small><b>Finestre</b><span>2178 m</span></li><li class="sign"><small>Colle dell’</small><b>Agnello</b><span>2744 m</span></li><li class="sign"><small>Colle di</small><b>Tenda</b><span>1871 m</span></li><li class="sign"><small>Passo dello</small><b>Julier</b><span>2284 m</span></li><li class="sign"><small>Passo del</small><b>San Gottardo</b><span>2106 m</span></li><li class="sign"><small>Passo del</small><b>Cerreto</b><span>1261 m</span></li><li class="sign"><small>Passo della</small><b>Futa</b><span>903 m</span></li><li class="sign"><small>Passo del</small><b>Muraglione</b><span>907 m</span></li><li class="sign"><small>Passo</small><b>Lanciano</b><span>1306 m</span></li><li class="sign"><small>Passo del</small><b>Bocco</b><span>956 m</span></li><li class="sign"><small>Sicilia</small><b>Etna, Rifugio Sapienza</b><span>1910 m</span></li></ul><ul aria-hidden="true"><li class="sign"><small>Passo di</small><b>Gavia</b><span>2652 m</span></li><li class="sign"><small>Passo d’</small><b>Eira</b><span>2208 m</span></li><li class="sign"><small>Passo dell’</small><b>Aprica</b><span>1176 m</span></li><li class="sign"><small>Passo</small><b>Maniva</b><span>1664 m</span></li><li class="sign"><small>Colle di</small><b>Balisio</b><span>723 m</span></li><li class="sign"><small>Passo del</small><b>Penice</b><span>1149 m</span></li><li class="sign"><small>Passo</small><b>Sella</b><span>2244 m</span></li><li class="sign"><small>Passo</small><b>Fedaia</b><span>2057 m</span></li><li class="sign"><small>Passo di</small><b>Costalunga</b><span>1745 m</span></li><li class="sign"><small>Passo</small><b>Manghen</b><span>2047 m</span></li><li class="sign"><small>Passo</small><b>Furcia</b><span>1789 m</span></li><li class="sign"><small>Passo del</small><b>Rombo</b><span>2474 m</span></li><li class="sign"><small>Passo</small><b>Falzarego</b><span>2105 m</span></li><li class="sign"><small>Passo</small><b>Cimabanche</b><span>1530 m</span></li><li class="sign"><small>Monte</small><b>Grappa</b><span>1745 m</span></li><li class="sign"><small>Colle del</small><b>Piccolo San Bernardo</b><span>2188 m</span></li><li class="sign"><small>Colle delle</small><b>Finestre</b><span>2178 m</span></li><li class="sign"><small>Colle dell’</small><b>Agnello</b><span>2744 m</span></li><li class="sign"><small>Colle di</small><b>Tenda</b><span>1871 m</span></li><li class="sign"><small>Passo dello</small><b>Julier</b><span>2284 m</span></li><li class="sign"><small>Passo del</small><b>San Gottardo</b><span>2106 m</span></li><li class="sign"><small>Passo del</small><b>Cerreto</b><span>1261 m</span></li><li class="sign"><small>Passo della</small><b>Futa</b><span>903 m</span></li><li class="sign"><small>Passo del</small><b>Muraglione</b><span>907 m</span></li><li class="sign"><small>Passo</small><b>Lanciano</b><span>1306 m</span></li><li class="sign"><small>Passo del</small><b>Bocco</b><span>956 m</span></li><li class="sign"><small>Sicilia</small><b>Etna, Rifugio Sapienza</b><span>1910 m</span></li></ul></div><div class="row r2"><ul><li class="sign"><small>Passo del</small><b>Mortirolo</b><span>1852 m</span></li><li class="sign"><small>Passo dello</small><b>Spluga</b><span>2114 m</span></li><li class="sign"><small>Passo del</small><b>Vivione</b><span>1828 m</span></li><li class="sign"><small>Passo della</small><b>Presolana</b><span>1297 m</span></li><li class="sign"><small>Culmine</small><b>San Pietro</b><span>1258 m</span></li><li class="sign"><small>Passo del</small><b>Tonale</b><span>1883 m</span></li><li class="sign"><small>Passo</small><b>Pordoi</b><span>2239 m</span></li><li class="sign"><small>Passo</small><b>Rolle</b><span>1989 m</span></li><li class="sign"><small>Passo</small><b>Nigra</b><span>1688 m</span></li><li class="sign"><small>Passo</small><b>Vezzena</b><span>1402 m</span></li><li class="sign"><small>Passo del</small><b>Giovo</b><span>2094 m</span></li><li class="sign"><small>Passo del</small><b>Brennero</b><span>1370 m</span></li><li class="sign"><small>Passo</small><b>Valparola</b><span>2192 m</span></li><li class="sign"><small>Passo</small><b>Duran</b><span>1601 m</span></li><li class="sign"><small>Passo di</small><b>Monte Croce Carnico</b><span>1360 m</span></li><li class="sign"><small>Colle</small><b>San Carlo</b><span>1971 m</span></li><li class="sign"><small>Colle del</small><b>Sestriere</b><span>2035 m</span></li><li class="sign"><small>Colle della</small><b>Maddalena</b><span>1996 m</span></li><li class="sign"><small>Passo del</small><b>Bernina</b><span>2328 m</span></li><li class="sign"><small>Passo del</small><b>San Bernardino</b><span>2065 m</span></li><li class="sign"><small>Passo del</small><b>Sempione</b><span>2005 m</span></li><li class="sign"><small>Passo dell’</small><b>Abetone</b><span>1388 m</span></li><li class="sign"><small>Passo della</small><b>Raticosa</b><span>968 m</span></li><li class="sign"><small>Passo delle</small><b>Capannelle</b><span>1300 m</span></li><li class="sign"><small>Abruzzo</small><b>Blockhaus</b><span>2142 m</span></li><li class="sign"><small>Passo del</small><b>Turchino</b><span>532 m</span></li><li class="sign"><small>Portella</small><b>Mandrazzi</b><span>1125 m</span></li></ul><ul aria-hidden="true"><li class="sign"><small>Passo del</small><b>Mortirolo</b><span>1852 m</span></li><li class="sign"><small>Passo dello</small><b>Spluga</b><span>2114 m</span></li><li class="sign"><small>Passo del</small><b>Vivione</b><span>1828 m</span></li><li class="sign"><small>Passo della</small><b>Presolana</b><span>1297 m</span></li><li class="sign"><small>Culmine</small><b>San Pietro</b><span>1258 m</span></li><li class="sign"><small>Passo del</small><b>Tonale</b><span>1883 m</span></li><li class="sign"><small>Passo</small><b>Pordoi</b><span>2239 m</span></li><li class="sign"><small>Passo</small><b>Rolle</b><span>1989 m</span></li><li class="sign"><small>Passo</small><b>Nigra</b><span>1688 m</span></li><li class="sign"><small>Passo</small><b>Vezzena</b><span>1402 m</span></li><li class="sign"><small>Passo del</small><b>Giovo</b><span>2094 m</span></li><li class="sign"><small>Passo del</small><b>Brennero</b><span>1370 m</span></li><li class="sign"><small>Passo</small><b>Valparola</b><span>2192 m</span></li><li class="sign"><small>Passo</small><b>Duran</b><span>1601 m</span></li><li class="sign"><small>Passo di</small><b>Monte Croce Carnico</b><span>1360 m</span></li><li class="sign"><small>Colle</small><b>San Carlo</b><span>1971 m</span></li><li class="sign"><small>Colle del</small><b>Sestriere</b><span>2035 m</span></li><li class="sign"><small>Colle della</small><b>Maddalena</b><span>1996 m</span></li><li class="sign"><small>Passo del</small><b>Bernina</b><span>2328 m</span></li><li class="sign"><small>Passo del</small><b>San Bernardino</b><span>2065 m</span></li><li class="sign"><small>Passo del</small><b>Sempione</b><span>2005 m</span></li><li class="sign"><small>Passo dell’</small><b>Abetone</b><span>1388 m</span></li><li class="sign"><small>Passo della</small><b>Raticosa</b><span>968 m</span></li><li class="sign"><small>Passo delle</small><b>Capannelle</b><span>1300 m</span></li><li class="sign"><small>Abruzzo</small><b>Blockhaus</b><span>2142 m</span></li><li class="sign"><small>Passo del</small><b>Turchino</b><span>532 m</span></li><li class="sign"><small>Portella</small><b>Mandrazzi</b><span>1125 m</span></li></ul></div></div>
-  <div class="wrap three">
-    <figure><div class="phone "><img src="assets/app/passes.webp" alt="Collezione: 13 passi su 81" width="620" height="1347" loading=lazy decoding="async"></div><figcaption><h3>La collezione</h3><p>Data, quota e rarità di ogni passo. Vedi anche quanti altri motociclisti ci sono arrivati.</p></figcaption></figure>
-    <figure><div class="phone "><img src="assets/app/hunter.webp" alt="Cacciatore di passi: gli anelli del weekend" width="620" height="1347" loading=lazy decoding="async"></div><figcaption><h3>Cacciatore di passi</h3><p>Dici quanta strada vuoi fare. L’app propone anelli sui passi che ti mancano, con meteo in quota e chiusure invernali.</p></figcaption></figure>
-    <figure><div class="phone "><img src="assets/app/tour.webp" alt="Un giro consigliato con due passi nuovi" width="620" height="1347" loading=lazy decoding="async"></div><figcaption><h3>Il giro, già pronto</h3><p>Strade vere, ore di guida, indice delle curve. Lo segui durante la registrazione o lo metti in un roadbook di più giorni.</p></figcaption></figure>
-  </div>
-</section>
-
-<section class="band safe" id="sicurezza"><div class="wrap">
-  <div class="top"><div class="head"><h2>Se cadi e non rispondi, qualcuno lo sa.</h2><p class="lead">Il rilevamento caduta lavora mentre registri il giro. E se hai solo bisogno di una mano, l’SOS avvisa i motociclisti entro 30 km e chi sta per passare di lì.</p></div>
-  <div class="duo"><div class="phone "><img src="assets/app/sos.webp" alt="Schermata SOS: cosa è successo?" width="620" height="1347" loading=lazy decoding="async"></div><div class="phone "><img src="assets/app/checkin.webp" alt="Orario di rientro" width="620" height="1347" loading=lazy decoding="async"></div></div></div>
-  <ol class="steps" style="padding:0;list-style:none">
-    <li><b>Urto</b><strong>Un colpo forte in marcia</strong><p>Conta solo se stavi andando ad almeno 20 km/h.</p></li>
-    <li><b>8 s</b><strong>Sei fermo?</strong><p>Se riparti, l’app capisce che era una buca.</p></li>
-    <li><b>30 s</b><strong>«Sto bene»</strong><p>Allarme sonoro e un tasto grande per fermarlo.</p></li>
-    <li><b>Allarme</b><strong>Chi ti segue vede dove sei</strong><p>La pagina del tuo giro mostra l’allarme e un SMS è pronto da inviare.</p></li>
-  </ol>
-  <p class="foot">Non sostituisce il 112 e può non rilevare ogni caduta. In emergenza chiama il 112.</p>
-</div></section>
-
-<section class="band priv" id="privacy"><div class="wrap">
-  <div class="head"><h2>Vicino, ma mai sotto casa.</h2><p class="lead">Agli altri mostri un’area, non un punto. Il centro è spostato di proposito e il calcolo lo fa il server: da lì non si risale a dove sei.</p>
-    <ul class="pts"><li><b>Scegli chi ti vede.</b> Tutti, solo amici, contatti scelti o nessuno.</li><li><b>Incrociati lo attivi tu.</b> E funziona solo se l’ha attivato anche l’altro.</li><li><b>Te ne vai quando vuoi.</b> Scarichi i tuoi dati ed elimini l’account dall’app.</li></ul></div>
-  <div class="demo"><svg id="area" viewBox="0 0 560 400" role="img" aria-label="Esempio: l’area mostrata agli altri intorno a un punto spostato"></svg>
-    <div class="ctl"><label for="km">Raggio dell’area <output id="kmo" for="km">5 km</output></label><input type="range" id="km" min="1" max="20" value="5"><p>Prova a spostarlo. Il puntino chiaro sei tu e lo vedi solo tu; il cerchio azzurro è ciò che vedono gli altri.</p></div></div>
-</div></section>
-
-<section class="band looks" id="temi"><div class="wrap">
-  <div class="head"><h2>Il colore lo decidi tu.</h2><p class="lead">Cinque temi per tutta l’app. Tocca una tinta e guarda.</p>
-    <div class="tints" id="tints" role="group" aria-label="Temi"><button type="button" data-t="alpino" aria-pressed="true" style="--a:#2bb8e6;--b:#06121e"><i></i>Alpino<small>Blu di quota</small></button><button type="button" data-t="corsa" aria-pressed="false" style="--a:#ff6124;--b:#0c0b0a"><i></i>Corsa<small>Arancio e inchiostro</small></button><button type="button" data-t="bosco" aria-pressed="false" style="--a:#c6e04a;--b:#0a110c"><i></i>Bosco<small>Lime tra i pini</small></button><button type="button" data-t="tramonto" aria-pressed="false" style="--a:#ff8ab3;--b:#140e17"><i></i>Tramonto<small>Rosa delle Dolomiti</small></button><button type="button" data-t="asfalto" aria-pressed="false" style="--a:#e3e7ec;--b:#0e0f11"><i></i>Asfalto<small>Bianco su grafite</small></button></div></div>
-  <div class="phone "><img src="assets/app/home.webp" alt="L’app nel tema scelto" width="620" height="1347" loading=lazy decoding="async"></div>
-</div></section>
-
-<section class="band" id="funzioni"><div class="wrap">
-  <div class="head"><h2>Tutte le funzioni, una per una.</h2><p class="lead">Sono 56, le stesse su iPhone e Android salvo dove è scritto.</p></div>
-  <div class="jump" id="jump"><a href="#f0">Oggi</a><a href="#f1">Persone</a><a href="#f2">Giro</a><a href="#f3">Uscite e club</a><a href="#f4">Passi</a><a href="#f5">Garage</a><a href="#f6">Sicurezza</a><a href="#f7">Privacy</a></div>
-  <section class="grp" id="f0"><h3>Oggi</h3><ul><li><h4>Indice di guida</h4><p>Un voto da 0 a 10 con temperatura, pioggia e vento della tua zona.</p></li><li><h4>Finestre di bel tempo</h4><p>Per ogni passo, le ore migliori dei prossimi sette giorni.</p></li><li><h4>In sella adesso</h4><p>Chi è libero per un giro, con il suo messaggio e la distanza.</p></li><li><h4>Il prossimo passo</h4><p>Il più vicino che ti manca, entro 300 km.</p></li><li><h4>Attività</h4><p>Giri, passi conquistati, incontri ed eventi di chi conosci.</p></li><li><h4>Il tuo anno in sella</h4><p>Da novembre a gennaio: chilometri, passi, giro più lungo, tutto da condividere.</p></li><li><h4>Assistente</h4><p>Tredici domande pronte sui tuoi giri, sui passi e sulla moto. Risponde con i tuoi dati, sul telefono, senza intelligenza artificiale.</p></li></ul></section><section class="grp" id="f1"><h3>Persone</h3><ul><li><h4>Solo chi è in sella</h4><p>La mappa mostra chi è disponibile adesso. Nell’elenco puoi vedere anche gli altri.</p></li><li><h4>Affinità</h4><p>Passi in comune, incroci, durata dei giri e giorni in cui uscite.</p></li><li><h4>Stessa strada, stesso passo</h4><p>Scopri chi è passato dove sei passato tu.</p></li><li><h4>Zone vive</h4><p>Dove si gira di più, senza nomi: una zona compare solo con almeno tre motociclisti.</p></li><li><h4>Saluti e amici</h4><p>Saluti con due dita. Se ricambiano, siete amici.</p></li><li><h4>Incontri</h4><p>Cerchi chi c’era in un punto a una certa ora, durante i tuoi giri.</p></li><li><h4>Codice QR</h4><p>Vi incontrate di persona e l’incontro vale come verificato.</p></li><li><h4>Chat e vocali</h4><p>Messaggi privati, con la vostra storia in comune in cima.</p></li></ul></section><section class="grp" id="f2"><h3>Giro</h3><ul><li><h4>Registrazione</h4><p>Continua a schermo spento. Pausa, ripresa e recupero dei giri interrotti.</p></li><li><h4>Rivivi in 3D</h4><p>Sorvoli il tuo giro tra montagne vere, con cursore e velocità doppia.</p></li><li><h4>Avanzamento</h4><p>Quanto manca alla fine del percorso e al prossimo passo.</p></li><li><h4>Navigatore</h4><p>Apri la destinazione nel navigatore che usi già.</p></li><li><h4>Foto e scheda</h4><p>Fino a otto foto per giro e una scheda da mettere nelle storie.</p></li><li><h4>GPX</h4><p>Importi ed esporti le tracce, senza vincoli.</p></li><li><h4>Pubblica un percorso</h4><p>Il tuo giro diventa un percorso per gli altri.</p></li><li><h4>Widget e schermata di blocco<em>Solo iPhone</em></h4><p>Il giro in corso senza sbloccare il telefono.</p></li></ul></section><section class="grp" id="f3"><h3>Uscite e club</h3><ul><li><h4>Uscite</h4><p>Ritrovo, ora, posti, percorso e meteo. Si entra con un link o un codice.</p></li><li><h4>Eventi e calendario</h4><p>I raduni della zona, giorno per giorno, da aggiungere al tuo calendario.</p></li><li><h4>Giro al volo</h4><p>Inviti chi è nel raggio che scegli. L’invito scade da solo.</p></li><li><h4>Gruppo dal vivo</h4><p>Vi vedete sulla mappa durante l’uscita, solo se scegliete di condividere.</p></li><li><h4>Chi resta indietro</h4><p>Un avviso se qualcuno si stacca dal gruppo.</p></li><li><h4>Radio</h4><p>Premi e parla: brevi messaggi vocali che il gruppo sente subito.</p></li><li><h4>Motoclub</h4><p>Iscritti, ruoli, chat, sondaggi e obiettivi.</p></li></ul></section><section class="grp" id="f4"><h3>Passi</h3><ul><li><h4>Collezione</h4><p>81 passi e salite. Contano solo se ci arrivi davvero, con il GPS.</p></li><li><h4>Rarità</h4><p>Quanti motociclisti l’hanno già conquistato.</p></li><li><h4>Cacciatore di passi</h4><p>Anelli di un giorno su quelli che ti mancano, scelti per meteo, strada aperta e rarità.</p></li><li><h4>Condizioni</h4><p>Neve, ghiaia, chiusure: le segnala chi è appena passato.</p></li><li><h4>Campionato</h4><p>Classifica di stagione, regione per regione. Contano i passi, mai la velocità.</p></li><li><h4>Territori</h4><p>Le zone che hai già esplorato.</p></li><li><h4>Roadbook</h4><p>Un viaggio di più giorni, tappa per tappa.</p></li><li><h4>Aiuto vicino</h4><p>Benzinai e officine intorno a ogni passo.</p></li></ul></section><section class="grp" id="f5"><h3>Garage</h3><ul><li><h4>La foto della tua moto</h4><p>Ogni moto ne ha una: la scatti o la scegli. Sta nel garage e sul tuo profilo.</p></li><li><h4>Più moto</h4><p>21 marche e 192 modelli, o la tua special. Chilometri separati per ognuna.</p></li><li><h4>Autonomia</h4><p>Quanta strada resta, con un avviso sotto i 40 km.</p></li><li><h4>Manutenzione</h4><p>La data prevista dal tuo uso reale, non solo dal calendario.</p></li><li><h4>Scadenze</h4><p>Sette tipi, con promemoria prima e il giorno stesso.</p></li><li><h4>Statistiche</h4><p>Mesi, giorni, quote, record e settimane di fila.</p></li><li><h4>Numero di gara</h4><p>Il tuo numero sulla tabella, sul profilo.</p></li><li><h4>Cinque temi</h4><p>Alpino, Corsa, Bosco, Tramonto e Asfalto: cambiano i colori di tutta l’app.</p></li></ul></section><section class="grp" id="f6"><h3>Sicurezza</h3><ul><li><h4>Rilevamento caduta</h4><p>Dopo un urto forte e uno stop, 30 secondi per dire che stai bene.</p></li><li><h4>Segui il mio giro</h4><p>Un link con la tua posizione, per chi ti aspetta.</p></li><li><h4>Orario di rientro</h4><p>Se non confermi, l’app avvisa chi hai scelto con l’ultima posizione.</p></li><li><h4>SOS vicino</h4><p>Chiedi aiuto ai motociclisti entro 30 km e a chi sta per passare di lì.</p></li><li><h4>Pericoli sulla strada</h4><p>Ghiaia, olio, animali: li segnali e li vedi sulla mappa.</p></li></ul></section><section class="grp" id="f7"><h3>Privacy</h3><ul><li><h4>Area, non punto</h4><p>Da 1 a 20 km, spostata di proposito.</p></li><li><h4>Chi può vederti</h4><p>Tutti, solo amici, contatti scelti o nessuno.</p></li><li><h4>Casa al sicuro</h4><p>Dai giri condivisi togliamo l’inizio e la fine.</p></li><li><h4>Blocca e segnala</h4><p>Su profili, giri, percorsi, club e messaggi.</p></li><li><h4>I tuoi dati</h4><p>Li scarichi quando vuoi. Elimini l’account dall’app.</p></li></ul></section>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap faq"><h2>Domande frequenti</h2><div><details><summary>Quanto costa?</summary><p>Niente. Non ci sono abbonamenti, acquisti nell’app o pubblicità.</p></details><details><summary>Su quali telefoni funziona?</summary><p>iPhone con iOS 16 o successivo e telefoni Android 8 o successivi. Le schermate sono le stesse.</p></details><details><summary>Posso provarla senza registrarmi?</summary><p>Sì. «Prova con l’account demo» apre l’app piena di esempi: motociclisti, giri, chat e passi finti, segnati come esempio.</p></details><details><summary>Gli altri vedono dove abito?</summary><p>No. Agli altri mostri un’area, non un punto, e dai giri condivisi togliamo l’inizio e la fine. Puoi anche restare invisibile.</p></details><details><summary>Usa l’intelligenza artificiale?</summary><p>No. I consigli sono calcoli semplici su distanze, meteo e passi che ti mancano.</p></details><details><summary>Se cado chiama il 112?</summary><p>No. L’app mostra l’allarme a chi segue il tuo giro e prepara un SMS con la posizione. Per un’emergenza chiama sempre il 112.</p></details></div></div></section>
-</main>
-
-<section class="band dl" id="scarica">
-  <img class="art" src="assets/art.webp" alt="Il marchio di Biker Wave: due dita alzate sopra una strada di montagna" width="1672" height="941" loading="lazy">
-  <div class="wrap"><h2>Il prossimo saluto è tuo.</h2><p>Scarica l’app, oppure provala subito con l’account demo: è già piena di giri, passi e motociclisti di esempio.</p>
+<section class="cover">
+  <div class="w t"><h1>Quando incroci una moto, abbassi due dita.</h1></div>
+  <button class="pad" id="pad" aria-label="Saluta con due dita"><svg id="road" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg class="hand" viewBox="13.28 10.1 62.91 62.91" aria-hidden="true"><path d="M13.50,70.41C13.51,70.30 13.53,70.18 13.54,70.07C13.86,68.94 15.32,66.17 15.88,64.94C17.22,62.03 18.56,59.12 19.92,56.22C20.57,54.82 21.16,53.33 21.95,52.00C22.19,51.60 22.46,51.18 22.76,50.82C25.41,47.61 33.32,45.16 37.39,45.52C39.80,45.73 42.19,46.61 44.46,47.39C47.28,48.36 52.49,50.13 53.91,52.93C54.21,53.54 54.37,54.21 54.38,54.89C54.42,57.02 51.29,63.25 49.84,64.85C49.45,65.26 49.04,65.63 48.55,65.92C47.67,66.44 45.87,66.88 44.85,66.71C44.74,66.67 44.64,66.63 44.54,66.59C45.23,64.77 47.88,59.33 47.39,57.66C47.15,56.83 46.58,56.34 45.88,55.88C44.53,55.01 36.43,52.78 34.80,52.82C34.04,52.84 33.29,53.00 32.60,53.35C31.20,54.04 27.61,58.00 26.07,59.34C24.39,60.82 22.61,62.19 20.80,63.50C19.81,64.22 18.70,64.87 17.78,65.68C17.62,65.84 17.45,66.00 17.29,66.17C23.40,63.81 28.58,61.98 35.26,61.86C36.35,61.85 37.53,61.78 38.62,61.94C38.81,61.99 38.99,62.03 39.18,62.07C36.14,62.83 33.01,63.40 29.96,64.19C23.77,65.77 19.20,67.64 13.50,70.41ZM52.88,66.51C52.89,66.40 52.91,66.29 52.92,66.18C53.15,65.48 53.93,64.35 54.30,63.64C55.52,61.31 58.23,56.64 57.82,54.06C57.61,52.71 56.71,51.70 55.94,50.68C58.06,51.20 62.82,52.31 64.25,53.94C64.96,54.76 65.25,55.75 65.20,56.82C65.12,58.67 63.02,62.80 61.76,64.16C61.16,64.79 60.42,65.34 59.63,65.70C57.59,66.64 55.06,66.51 52.88,66.51ZM48.21,45.53C48.25,45.38 48.30,45.23 48.34,45.08C48.78,44.13 49.58,43.26 50.17,42.40C52.22,39.43 54.31,36.50 56.39,33.55C58.65,30.35 60.90,27.13 63.24,23.98C63.95,23.01 64.63,22.02 65.40,21.09C66.18,20.16 67.02,19.17 68.05,18.50C70.09,17.16 73.37,16.86 75.14,18.84C76.24,20.08 76.29,21.87 75.80,23.38C75.65,23.85 75.36,24.35 75.12,24.78C74.12,26.55 72.87,28.21 71.74,29.89C69.52,33.18 67.30,36.46 65.08,39.75C63.56,42.01 62.05,44.27 60.53,46.53C59.91,47.45 59.37,48.48 58.67,49.33C58.53,49.47 58.39,49.61 58.25,49.75C56.21,48.86 54.16,47.91 52.08,47.09C51.03,46.67 49.41,46.23 48.48,45.73C48.39,45.67 48.30,45.60 48.21,45.53ZM30.37,44.87C30.38,44.76 30.39,44.65 30.41,44.54C30.67,43.51 31.60,41.84 32.06,40.80C33.91,36.62 35.77,32.46 37.67,28.31C38.92,25.57 40.16,22.84 41.42,20.11C41.94,19.00 42.40,17.81 43.00,16.74C43.51,15.85 44.11,14.95 44.89,14.27C46.52,12.86 48.86,12.18 50.93,12.95C52.35,13.48 53.44,14.58 53.77,16.09C53.95,16.94 53.80,17.88 53.64,18.72C53.42,19.93 52.99,21.13 52.64,22.30C52.01,24.45 51.34,26.60 50.67,28.74C49.04,34.04 47.46,39.43 45.59,44.62C41.91,43.66 38.19,42.12 34.34,43.23C32.98,43.62 31.64,44.31 30.37,44.87Z"/></svg></button>
+  <div class="w c"><div class="say" aria-live="polite"><b id="say">Fallo adesso.</b><span class="k" id="how">Appoggia due dita sulla strada.</span></div>
+  <p class="lead">Biker Wave parte da quel saluto: trovi chi è in sella vicino a te, uscite insieme e tornate a casa più sicuri.</p>
   <div class="stores" data-stores></div><p class="note" data-note></p></div>
 </section>
-<footer><div class="wrap"><span>© 2026 Biker Wave · Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi.</span><span><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a><a href="supporto.html">Supporto</a><a href="sicurezza-minori.html">Sicurezza dei minori</a></span></div></footer>
+
+<section id="mappa">
+  <div class="w"><h2>Sulla mappa c’è solo chi è in sella.</h2><p class="lead">Niente moto ferme in garage. Tocca qualcuno e leggi che giro ha in testa.</p></div>
+  <div class="map"><img src="assets/app/mappa.webp" width="1080" height="1308" loading="lazy" decoding="async" alt="La mappa dell’app intorno a Lecco, con tre motociclisti di esempio in sella">
+    <button class="pin" style="left:37.1%;top:45.2%" data-r="0" aria-pressed="true" aria-label="Luca"></button><button class="pin" style="left:36.7%;top:63.2%" data-r="1" aria-pressed="false" aria-label="Simone"></button><button class="pin" style="left:91.8%;top:56.6%" data-r="2" aria-pressed="false" aria-label="Matteo"></button></div>
+  <div class="w who" id="who" aria-live="polite"></div>
+</section>
+
+<section id="oggi"><div class="w two">
+  <div><h2>Apri l’app e sai già se è giornata.</h2><p class="lead">Temperatura, pioggia e vento della tua zona diventano un voto. Uno sguardo e hai deciso.</p></div>
+  <div><div class="score" aria-live="polite"><span class="n" id="vote">9</span><p><span class="k">su 10</span><strong id="word">Giornata perfetta</strong></p></div>
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="pick" id="sky"><button class="chip" aria-pressed="true">Sole, 8°</button><button class="chip" aria-pressed="false">Vento forte</button><button class="chip" aria-pressed="false">Pioggia, 4°</button></div></div>
+</div></section>
+
+<section class="fly" id="rivivi">
+  <div class="w"><h2>Rivivi il giro dall’alto.</h2><p class="lead">Torni a casa, premi play e sorvoli in 3D la strada che hai fatto. Le montagne sono quelle vere.</p></div>
+  <img src="assets/app/volo.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Il replay in 3D: la traccia blu del giro sale tra montagne e laghetti alpini">
+  <div class="w"><p class="k">Immagine dall’app. Terrain Tiles, EOxCloudless © EOX, Copernicus Sentinel 2017, OpenFreeMap © OpenMapTiles, dati OpenStreetMap</p></div>
+</section>
+
+<section id="passi"><div class="w">
+  <h2>81 passi. Quanti sono tuoi?</h2><p class="lead">In fila dal più basso al più alto: scorri con il dito e segna i tuoi. Nell’app un passo conta solo se ci arrivi davvero, con un giro registrato.</p>
+  <div class="ridge"><svg id="ridge" preserveAspectRatio="none" aria-hidden="true"></svg><span style="top:37.4%">2000 m</span><span style="top:74.2%">1000 m</span><input id="pass" type="range" min="0" max="80" value="80" aria-label="Scegli un passo"></div>
+  <div class="sg"><div class="sign" id="sign" aria-live="polite"></div><div class="done"><p class="n"><span id="got">0</span> <small>di 81</small></p><button class="btn" id="did" aria-pressed="false">L’ho fatto</button></div></div>
+  <details class="all"><summary>Tutti i passi</summary><ul><li>Passo dello Stelvio <span>2757 m</span></li><li>Passo del Foscagno <span>2291 m</span></li><li>Passo San Marco <span>1985 m</span></li><li>Passo di Crocedomini <span>1892 m</span></li><li>Madonna del Ghisallo <span>754 m</span></li><li>Passo di Valcava <span>1336 m</span></li><li>Passo Gardena <span>2121 m</span></li><li>Passo Campolongo <span>1875 m</span></li><li>Passo San Pellegrino <span>1918 m</span></li><li>Passo di Lavazè <span>1808 m</span></li><li>Passo delle Erbe <span>1987 m</span></li><li>Passo di Pennes <span>2211 m</span></li><li>Passo Giau <span>2236 m</span></li><li>Passo Tre Croci <span>1805 m</span></li><li>Passo Staulanza <span>1766 m</span></li><li>Colle del Gran San Bernardo <span>2469 m</span></li><li>Colle del Nivolet <span>2612 m</span></li><li>Colle del Moncenisio <span>2083 m</span></li><li>Colle della Lombarda <span>2350 m</span></li><li>Passo del Maloja <span>1815 m</span></li><li>Passo del Lucomagno <span>1914 m</span></li><li>Passo della Cisa <span>1041 m</span></li><li>Passo di Croce Arcana <span>1669 m</span></li><li>Passo del Giogo <span>882 m</span></li><li>Campo Imperatore <span>2130 m</span></li><li>Passo del Bracco <span>615 m</span></li><li>Passo dei Giovi <span>472 m</span></li><li>Passo di Gavia <span>2652 m</span></li><li>Passo d’Eira <span>2208 m</span></li><li>Passo dell’Aprica <span>1176 m</span></li><li>Passo Maniva <span>1664 m</span></li><li>Colle di Balisio <span>723 m</span></li><li>Passo del Penice <span>1149 m</span></li><li>Passo Sella <span>2244 m</span></li><li>Passo Fedaia <span>2057 m</span></li><li>Passo di Costalunga <span>1745 m</span></li><li>Passo Manghen <span>2047 m</span></li><li>Passo Furcia <span>1789 m</span></li><li>Passo del Rombo <span>2474 m</span></li><li>Passo Falzarego <span>2105 m</span></li><li>Passo Cimabanche <span>1530 m</span></li><li>Monte Grappa <span>1745 m</span></li><li>Colle del Piccolo San Bernardo <span>2188 m</span></li><li>Colle delle Finestre <span>2178 m</span></li><li>Colle dell’Agnello <span>2744 m</span></li><li>Colle di Tenda <span>1871 m</span></li><li>Passo dello Julier <span>2284 m</span></li><li>Passo del San Gottardo <span>2106 m</span></li><li>Passo del Cerreto <span>1261 m</span></li><li>Passo della Futa <span>903 m</span></li><li>Passo del Muraglione <span>907 m</span></li><li>Passo Lanciano <span>1306 m</span></li><li>Passo del Bocco <span>956 m</span></li><li>Sicilia Etna, Rifugio Sapienza <span>1910 m</span></li><li>Passo del Mortirolo <span>1852 m</span></li><li>Passo dello Spluga <span>2114 m</span></li><li>Passo del Vivione <span>1828 m</span></li><li>Passo della Presolana <span>1297 m</span></li><li>Culmine San Pietro <span>1258 m</span></li><li>Passo del Tonale <span>1883 m</span></li><li>Passo Pordoi <span>2239 m</span></li><li>Passo Rolle <span>1989 m</span></li><li>Passo Nigra <span>1688 m</span></li><li>Passo Vezzena <span>1402 m</span></li><li>Passo del Giovo <span>2094 m</span></li><li>Passo del Brennero <span>1370 m</span></li><li>Passo Valparola <span>2192 m</span></li><li>Passo Duran <span>1601 m</span></li><li>Passo di Monte Croce Carnico <span>1360 m</span></li><li>Colle San Carlo <span>1971 m</span></li><li>Colle del Sestriere <span>2035 m</span></li><li>Colle della Maddalena <span>1996 m</span></li><li>Passo del Bernina <span>2328 m</span></li><li>Passo del San Bernardino <span>2065 m</span></li><li>Passo del Sempione <span>2005 m</span></li><li>Passo dell’Abetone <span>1388 m</span></li><li>Passo della Raticosa <span>968 m</span></li><li>Passo delle Capannelle <span>1300 m</span></li><li>Abruzzo Blockhaus <span>2142 m</span></li><li>Passo del Turchino <span>532 m</span></li><li>Portella Mandrazzi <span>1125 m</span></li></ul></details>
+</div></section>
+
+<section id="uscite"><div class="w two x">
+  <div><h2>L’uscita sta tutta in un biglietto.</h2><p class="lead">Mandi un link nel gruppo. Chi non ha l’app vede l’invito nel browser e lo mette in calendario.</p></div>
+  <div><div class="tk" id="tk"><div class="ticket"><div class="stub"><span class="k">dom</span><div class="n" id="dd">27</div><span class="k" id="mm">dic</span><div class="n">09:00</div></div><div><span class="k">Motoclub Lario</span><h3>Giro dei tre laghi</h3><p>Bar del Passo, Lecco</p><p class="k go"><span id="num">6 partecipanti</span><span class="ex">esempio</span></p></div></div><span class="stamp" aria-hidden="true">CI SEI</span></div>
+  <div class="pick" id="rsvp"><button class="chip" aria-pressed="false">Ci sono</button><button class="chip" aria-pressed="false">Forse</button><button class="chip" aria-pressed="false">Non posso</button></div>
+  <p class="under">E il motoclub smette di vivere in dieci chat: iscritti, ruoli, sondaggi e uscite stanno in un posto solo.</p></div>
+</div></section>
+
+<section class="mag" id="garage">
+  <img src="assets/app/monster.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Una Ducati Monster rossa tra le vigne">
+  <div class="w"><h2>La tua moto, in&nbsp;copertina.</h2><ul><li><b>1644</b>km con lei</li><li><b>252</b>km col pieno</li><li><b>16</b>giri insieme <span class="ex" style="color:inherit;margin-left:6px">esempio</span></li></ul></div>
+</section>
+
+<section id="sicurezza"><div class="w">
+  <h2>Se cadi e non rispondi, qualcuno lo sa.</h2><p class="lead">Mentre registri il giro, l’app tiene d’occhio gli urti forti. Poi va così.</p>
+  <ol class="fall" id="fall"><li><span class="n">Urto</span><strong>Un colpo forte in marcia</strong><p>Conta solo se andavi ad almeno 20 km/h.</p></li><li><span class="n">8 s</span><strong>Sei fermo?</strong><p>Se riparti era una buca, e finisce lì.</p></li><li><span class="n">30 s</span><strong>«Sto bene»</strong><p>Un allarme sonoro e un tasto grande per fermarlo.</p></li><li><span class="n">Allarme</span><strong>Chi ti segue vede dove sei</strong><p>E un SMS con la posizione è pronto da inviare.</p></li></ol>
+  <p class="leg"><b>Ti serve solo una mano?</b> L’SOS avvisa i motociclisti entro 30 km. Biker Wave non sostituisce il 112 e può non rilevare ogni caduta: in emergenza chiama il 112.</p>
+</div></section>
+
+<section id="privacy"><div class="w two">
+  <div><h2>Vicino, ma mai sotto casa.</h2><p class="lead">Agli altri mostri un’area, spostata di proposito. Quanto grande lo decidi tu. E dai giri condivisi togliamo l’inizio e la fine.</p></div>
+  <div><div class="area"><svg id="area" viewBox="0 0 560 400" role="img" aria-label="Tu sei un punto, gli altri vedono solo un’area che non ti ha al centro"></svg></div>
+  <div class="rng"><span class="n" id="kmo">5 km</span><input class="r" id="km" type="range" min="1" max="20" value="5" aria-label="Raggio dell’area in chilometri"></div></div>
+</div></section>
+
+<section id="temi"><div class="w"><h2>Il colore lo decidi tu.</h2><p class="lead">Cinque temi per tutta l’app. Toccane uno: cambia anche questa pagina.</p></div><div class="tints" id="tints"></div></section>
+
+<section id="funzioni"><div class="w col"><div><h2>E tutto il resto.</h2><p class="lead">56 funzioni, le stesse su iPhone e Android salvo dove è scritto.</p></div><div class="list"><details><summary><span>Oggi</span><i>7</i></summary><ul><li><b>Indice di guida</b><p>Un voto da 0 a 10 con temperatura, pioggia e vento della tua zona.</p></li><li><b>Finestre di bel tempo</b><p>Per ogni passo, le ore migliori dei prossimi sette giorni.</p></li><li><b>In sella adesso</b><p>Chi è libero per un giro, con il suo messaggio e la distanza.</p></li><li><b>Il prossimo passo</b><p>Il più vicino che ti manca, entro 300 km.</p></li><li><b>Attività</b><p>Giri, passi conquistati, incontri ed eventi di chi conosci.</p></li><li><b>Il tuo anno in sella</b><p>Da novembre a gennaio: chilometri, passi, giro più lungo, tutto da condividere.</p></li><li><b>Assistente</b><p>Tredici domande pronte sui tuoi giri, sui passi e sulla moto. Risponde con i tuoi dati, sul telefono, senza intelligenza artificiale.</p></li></ul></details><details><summary><span>Persone</span><i>8</i></summary><ul><li><b>Solo chi è in sella</b><p>La mappa mostra chi è disponibile adesso. Nell’elenco puoi vedere anche gli altri.</p></li><li><b>Affinità</b><p>Passi in comune, incroci, durata dei giri e giorni in cui uscite.</p></li><li><b>Stessa strada, stesso passo</b><p>Scopri chi è passato dove sei passato tu.</p></li><li><b>Zone vive</b><p>Dove si gira di più, senza nomi: una zona compare solo con almeno tre motociclisti.</p></li><li><b>Saluti e amici</b><p>Saluti con due dita. Se ricambiano, siete amici.</p></li><li><b>Incontri</b><p>Cerchi chi c’era in un punto a una certa ora, durante i tuoi giri.</p></li><li><b>Codice QR</b><p>Vi incontrate di persona e l’incontro vale come verificato.</p></li><li><b>Chat e vocali</b><p>Messaggi privati, con la vostra storia in comune in cima.</p></li></ul></details><details><summary><span>Giro</span><i>8</i></summary><ul><li><b>Registrazione</b><p>Continua a schermo spento. Pausa, ripresa e recupero dei giri interrotti.</p></li><li><b>Rivivi in 3D</b><p>Sorvoli il tuo giro tra montagne vere, con cursore e velocità doppia.</p></li><li><b>Avanzamento</b><p>Quanto manca alla fine del percorso e al prossimo passo.</p></li><li><b>Navigatore</b><p>Apri la destinazione nel navigatore che usi già.</p></li><li><b>Foto e scheda</b><p>Fino a otto foto per giro e una scheda da mettere nelle storie.</p></li><li><b>GPX</b><p>Importi ed esporti le tracce, senza vincoli.</p></li><li><b>Pubblica un percorso</b><p>Il tuo giro diventa un percorso per gli altri.</p></li><li><b>Widget e schermata di blocco<em>Solo iPhone</em></b><p>Il giro in corso senza sbloccare il telefono.</p></li></ul></details><details><summary><span>Uscite e club</span><i>7</i></summary><ul><li><b>Uscite</b><p>Ritrovo, ora, posti, percorso e meteo. Si entra con un link o un codice.</p></li><li><b>Eventi e calendario</b><p>I raduni della zona, giorno per giorno, da aggiungere al tuo calendario.</p></li><li><b>Giro al volo</b><p>Inviti chi è nel raggio che scegli. L’invito scade da solo.</p></li><li><b>Gruppo dal vivo</b><p>Vi vedete sulla mappa durante l’uscita, solo se scegliete di condividere.</p></li><li><b>Chi resta indietro</b><p>Un avviso se qualcuno si stacca dal gruppo.</p></li><li><b>Radio</b><p>Premi e parla: brevi messaggi vocali che il gruppo sente subito.</p></li><li><b>Motoclub</b><p>Iscritti, ruoli, chat, sondaggi e obiettivi.</p></li></ul></details><details><summary><span>Passi</span><i>8</i></summary><ul><li><b>Collezione</b><p>81 passi e salite. Contano solo se ci arrivi davvero, con il GPS.</p></li><li><b>Rarità</b><p>Quanti motociclisti l’hanno già conquistato.</p></li><li><b>Cacciatore di passi</b><p>Anelli di un giorno su quelli che ti mancano, scelti per meteo, strada aperta e rarità.</p></li><li><b>Condizioni</b><p>Neve, ghiaia, chiusure: le segnala chi è appena passato.</p></li><li><b>Campionato</b><p>Classifica di stagione, regione per regione. Contano i passi, mai la velocità.</p></li><li><b>Territori</b><p>Le zone che hai già esplorato.</p></li><li><b>Roadbook</b><p>Un viaggio di più giorni, tappa per tappa.</p></li><li><b>Aiuto vicino</b><p>Benzinai e officine intorno a ogni passo.</p></li></ul></details><details><summary><span>Garage</span><i>8</i></summary><ul><li><b>La foto della tua moto</b><p>Ogni moto ne ha una: la scatti o la scegli. Sta nel garage e sul tuo profilo.</p></li><li><b>Più moto</b><p>21 marche e 192 modelli, o la tua special. Chilometri separati per ognuna.</p></li><li><b>Autonomia</b><p>Quanta strada resta, con un avviso sotto i 40 km.</p></li><li><b>Manutenzione</b><p>La data prevista dal tuo uso reale, non solo dal calendario.</p></li><li><b>Scadenze</b><p>Sette tipi, con promemoria prima e il giorno stesso.</p></li><li><b>Statistiche</b><p>Mesi, giorni, quote, record e settimane di fila.</p></li><li><b>Numero di gara</b><p>Il tuo numero sulla tabella, sul profilo.</p></li><li><b>Cinque temi</b><p>Alpino, Corsa, Bosco, Tramonto e Asfalto: cambiano i colori di tutta l’app.</p></li></ul></details><details><summary><span>Sicurezza</span><i>5</i></summary><ul><li><b>Rilevamento caduta</b><p>Dopo un urto forte e uno stop, 30 secondi per dire che stai bene.</p></li><li><b>Segui il mio giro</b><p>Un link con la tua posizione, per chi ti aspetta.</p></li><li><b>Orario di rientro</b><p>Se non confermi, l’app avvisa chi hai scelto con l’ultima posizione.</p></li><li><b>SOS vicino</b><p>Chiedi aiuto ai motociclisti entro 30 km e a chi sta per passare di lì.</p></li><li><b>Pericoli sulla strada</b><p>Ghiaia, olio, animali: li segnali e li vedi sulla mappa.</p></li></ul></details><details><summary><span>Privacy</span><i>5</i></summary><ul><li><b>Area, non punto</b><p>Da 1 a 20 km, spostata di proposito.</p></li><li><b>Chi può vederti</b><p>Tutti, solo amici, contatti scelti o nessuno.</p></li><li><b>Casa al sicuro</b><p>Dai giri condivisi togliamo l’inizio e la fine.</p></li><li><b>Blocca e segnala</b><p>Su profili, giri, percorsi, club e messaggi.</p></li><li><b>I tuoi dati</b><p>Li scarichi quando vuoi. Elimini l’account dall’app.</p></li></ul></details></div></div></section>
+
+<section id="domande"><div class="w col"><h2>Prima che tu lo chieda.</h2><div class="list"><details><summary>Quanto costa?</summary><p>Niente. Non ci sono abbonamenti, acquisti nell’app o pubblicità.</p></details><details><summary>Su quali telefoni funziona?</summary><p>iPhone con iOS 16 o successivo e telefoni Android 8 o successivi. Le schermate sono le stesse.</p></details><details><summary>Posso provarla senza registrarmi?</summary><p>Sì. «Prova con l’account demo» apre l’app piena di esempi: motociclisti, giri, chat e passi finti, segnati come esempio.</p></details><details><summary>Gli altri vedono dove abito?</summary><p>No. Agli altri mostri un’area, non un punto, e dai giri condivisi togliamo l’inizio e la fine. Puoi anche restare invisibile.</p></details><details><summary>Usa l’intelligenza artificiale?</summary><p>No. I consigli sono calcoli semplici su distanze, meteo e passi che ti mancano.</p></details><details><summary>Se cado chiama il 112?</summary><p>No. L’app mostra l’allarme a chi segue il tuo giro e prepara un SMS con la posizione. Per un’emergenza chiama sempre il 112.</p></details></div></div></section>
+</main>
+
+<section class="end" id="scarica"><img src="assets/art.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><div class="w"><h2>Il prossimo saluto è tuo.</h2><p class="lead">Gratis, senza pubblicità. Se vuoi prima dare un’occhiata, entra con l’account demo.</p><div class="stores" data-stores></div><p class="note" data-note></p></div></section>
+<footer><div class="w"><nav aria-label="Informazioni"><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a><a href="supporto.html">Supporto</a><a href="sicurezza-minori.html">Sicurezza dei minori</a></nav><p>© 2026 Biker Wave. Per maggiorenni. Rispetta il Codice della Strada e non usare il telefono mentre guidi.</p></div></footer>
 </div>
-
-<main id="app" hidden></main>
-
+<div id="app" hidden></div>
 <script>
 // Public (publishable) key: these two functions only answer to whoever holds the code or link.
 const URL_ = "https://wdqnzinieupecggoapep.supabase.co/rest/v1/rpc/";
@@ -289,7 +265,7 @@ const rpc = (fn, body) => fetch(URL_ + fn, { method:"POST", headers:{ apikey:KEY
 const when = d => new Date(d).toLocaleString("it-IT", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
 const storeLine = `${APP_STORE ? `<a class="btn ghost" href="${APP_STORE}">Scarica per iPhone</a>` : ""}${PLAY_STORE ? `<a class="btn ghost" href="${PLAY_STORE}">Scarica per Android</a>` : ""}${!APP_STORE && !PLAY_STORE ? `<p class="k">L’app arriva presto su App Store e Google Play.</p>` : ""}`;
 
-const NAME = "Biker Wave"; // 
+const NAME = "Biker Wave";
 const day = d => new Date(d).toLocaleTimeString("it-IT", { hour:"2-digit", minute:"2-digit" });
 const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d+/g, "");
 const ics = s => String(s ?? "").replace(/\\/g, "\\\\").replace(/[;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
@@ -351,62 +327,73 @@ if (token || code) {
   const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const apple = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.6-1-2.6-3.6zM14.1 5.7c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>`;
   const play = `<svg viewBox="0 0 24 24"><path fill="#00a7d6" d="M3.6 2.2c-.3.3-.4.7-.4 1.3v17c0 .6.1 1 .4 1.3l.1.1 9.5-9.5v-.2L3.7 2.1z"/><path fill="#f2b600" d="m16.4 15.3-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.1z"/><path fill="#ff3a44" d="m16.5 15.2-3.3-3.3-9.6 9.6c.4.4 1 .4 1.6.1l11.3-6.4"/><path fill="#00c462" d="M16.5 8.7 5.2 2.3c-.6-.3-1.2-.3-1.6.1l9.6 9.6z"/></svg>`;
-  document.querySelectorAll("[data-stores]").forEach(el => el.innerHTML = `<a class="store" href="${APP_STORE}">${apple}<span><small>Scarica su</small><strong>App Store</strong></span></a><a class="store" href="${PLAY_STORE}">${play}<span><small>Disponibile su</small><strong>Google Play</strong></span></a>`);
+  // On a phone only its own store: one button, no choice to make.
+  const ua = navigator.userAgent, mine = /iPhone|iPad|iPod/.test(ua) ? "a" : /Android/.test(ua) ? "g" : "";
+  const A = `<a class="store" href="${APP_STORE}">${apple}<span><small>Scarica su</small><strong>App Store</strong></span></a>`, G = `<a class="store" href="${PLAY_STORE}">${play}<span><small>Disponibile su</small><strong>Google Play</strong></span></a>`;
+  document.querySelectorAll("[data-stores]").forEach(el => el.innerHTML = mine == "a" ? A : mine == "g" ? G : A + G);
+  if (mine) $("get").href = mine == "a" ? APP_STORE : PLAY_STORE;
   // Remove this line the day the new version is live in both stores.
-  document.querySelectorAll("[data-note]").forEach(el => el.textContent = "La nuova versione mostrata qui è in arrivo: negli store trovi ancora la precedente, con un altro nome e un altro logo.");
-
-  addEventListener("scroll", () => $("nav").classList.toggle("on", scrollY > 40), { passive: true });
-
-  // Story: the phone follows the chapter in the middle of the screen, the headlight follows the scroll.
-  const chs = [...document.querySelectorAll(".ch")], pics = [...$("stack").children], box = document.querySelector(".chs");
-  const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pics.forEach((p, i) => p.classList.toggle("on", i == e.target.dataset.i)); }), { rootMargin: "-48% 0px -48% 0px" });
-  chs.forEach(c => cio.observe(c));
-  const move = () => { const r = box.getBoundingClientRect(), v = innerHeight; $("dot").style.top = Math.max(0, Math.min(1, (v / 2 - r.top - v * .14) / (r.height - v * .28))) * 100 + "%"; };
-  addEventListener("scroll", move, { passive: true }); addEventListener("resize", move); move();
-
-  const vio = new IntersectionObserver(([e]) => { if (still) return; e.isIntersecting ? $("vid").play().catch(() => {}) : $("vid").pause(); }, { threshold: .25 });
-  vio.observe($("vid")); if (still) $("vid").controls = true;
-
-  $("tints").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; [...$("tints").children].forEach(x => x.setAttribute("aria-pressed", x == b));
-    document.querySelector(".looks .phone img").src = `assets/app/${b.dataset.t == "alpino" ? "home" : "home_" + b.dataset.t}.webp`; $("temi").style.setProperty("--tb", b.style.getPropertyValue("--b")); });
-
-  // Feature menu
-  const jl = [...$("jump").children], jio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) jl.forEach(a => a.classList.toggle("on", a.hash == "#" + e.target.id)); }), { rootMargin: "-30% 0px -65% 0px" });
-  document.querySelectorAll(".grp").forEach(g => jio.observe(g));
+  document.querySelectorAll("[data-note]").forEach(el => el.textContent = "La versione che vedi qui è in arrivo: negli store trovi ancora la precedente, con un altro nome e un altro logo.");
 
   // Contour lines: closed wavy rings around a few peaks (no real place).
   const rings = (cx, cy, n, step, seed) => Array.from({ length: n }, (_, k) => { let d = ""; for (let a = 0; a <= 72; a++) { const t = a / 72 * 6.2832, r = (k + 1) * step * (1 + .16 * Math.sin(3 * t + seed) + .09 * Math.sin(5 * t + seed * 2 + k * .12)); d += (a ? "L" : "M") + (cx + r * 1.25 * Math.cos(t)).toFixed(1) + " " + (cy + r * Math.sin(t)).toFixed(1); } return `<path d="${d}Z"/>`; }).join("");
 
+  // Cover. Two riders come from the two ends of the road and pass each other; two fingers make them salute.
+  { const R = "M-40 330C60 330 70 210 160 205S250 300 330 250 300 90 450 60", s = (w, c, x = "") => `<path d="${R}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+    $("road").innerHTML = `<g fill="none" stroke="var(--accent)" stroke-opacity=".2">${rings(90, 90, 10, 17, 2)}${rings(330, 350, 10, 17, 5)}</g>${s(50, "var(--strong)")}${s(46, "var(--panel)")}${s(2.4, "var(--text)", 'stroke-dasharray="13 13" stroke-opacity=".6"')}<g id="m0"></g><g id="m1"></g>`;
+    const path = $("road").querySelector(`path[stroke-width="50"]`), L = path.getTotalLength(), bike = c => `<path d="M8 0 62 -20V20Z" fill="${c}" fill-opacity=".28"/><rect x="-13" y="-4.5" width="26" height="9" rx="4.5" fill="var(--text)"/><rect x="-5" y="-8" width="8" height="16" rx="4" fill="${c}"/>`;
+    $("m0").innerHTML = bike("var(--accent)"); $("m1").innerHTML = bike("var(--go)");
+    let t = .3, stop = 0, on = false, last = 0;
+    const put = (id, at, dir) => { const p = path.getPointAtLength(at), q = path.getPointAtLength(at + dir), a = Math.atan2(q.y - p.y, q.x - p.x); $(id).setAttribute("transform", `translate(${p.x - Math.sin(a) * 12} ${p.y + Math.cos(a) * 12}) rotate(${a * 57.3})`); };
+    const draw = () => { put("m0", t * L, 1); put("m1", (1 - t) * L, -1); };
+    const loop = now => { if (!on) { last = 0; return; } const dt = last ? Math.min(50, now - last) : 0; last = now; if (now > stop) t = (t + dt / 7200) % 1; else t += (.47 - t) * Math.min(1, dt / 160); draw(); requestAnimationFrame(loop); };
+    draw(); new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !still; if (on && !was) requestAnimationFrame(loop); }).observe($("pad"));
+    const names = ["Luca", "Giulia", "Marta", "Simone"]; let n = 0;
+    const salute = () => { stop = performance.now() + 2300; if (still) { t = .47; draw(); } const p = $("pad"); p.classList.remove("hi"); void p.offsetWidth; p.classList.add("hi"); navigator.vibrate?.([18, 60, 18]);
+      $("say").textContent = names[n++ % 4] + " ti ha salutato."; $("how").textContent = "Nell’app siete appena diventati amici."; };
+    const touch = matchMedia("(pointer:coarse)").matches; if (!touch) $("how").textContent = "Clicca sulla strada.";
+    let two = 0; $("pad").addEventListener("touchstart", e => { if (e.touches.length >= 2) { two = Date.now(); e.cancelable && e.preventDefault(); salute(); } }, { passive: false });
+    $("pad").addEventListener("click", e => { if (Date.now() - two < 700) return; if (touch && e.detail) { $("say").textContent = "Due dita, non una."; $("how").textContent = "Appoggiale insieme sulla strada."; } else salute(); }); }
+
+  // Map
+  const riders = [["Luca", "SYM Maxsym TL 508", "Cerco compagnia per un giro tranquillo."], ["Simone", "BMW R 1250 RT", "Giro lungo domattina presto."], ["Matteo", "Indian Chief Dark Horse", "Caffè al lago e ritorno."]];
+  const who = i => { const [a, b, c] = riders[i]; $("who").innerHTML = `<i>${a[0]}</i><strong>${a} <span class="ex">esempio</span></strong><span class="k">${b}</span><p>“${c}”</p>`; };
+  const one = (box, b) => box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x == b));
+  document.querySelector(".map").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { one(e.currentTarget, b); who(+b.dataset.r); } }); who(0);
+
+  // Score
+  $("segs").innerHTML = "<i></i>".repeat(10);
+  const vote = i => { const [n, w, c] = [[9, "Giornata perfetta", "var(--accent)"], [6, "Con giudizio", "var(--signal)"], [2, "Oggi no", "var(--warn)"]][i], s = $("oggi").style; s.setProperty("--c", c); $("vote").textContent = n; $("word").textContent = w; [...$("segs").children].forEach((x, k) => x.classList.toggle("on", k < n)); };
+  $("sky").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { one($("sky"), b); vote([...$("sky").children].indexOf(b)); } }); vote(0);
+
+  // Passes: one climb, from the lowest of the 81 to the highest
+  { const S = [["Passo dello","Stelvio",2757],["Passo del","Foscagno",2291],["Passo","San Marco",1985],["Passo di","Crocedomini",1892],["Madonna del","Ghisallo",754],["Passo di","Valcava",1336],["Passo","Gardena",2121],["Passo","Campolongo",1875],["Passo","San Pellegrino",1918],["Passo di","Lavazè",1808],["Passo delle","Erbe",1987],["Passo di","Pennes",2211],["Passo","Giau",2236],["Passo","Tre Croci",1805],["Passo","Staulanza",1766],["Colle del","Gran San Bernardo",2469],["Colle del","Nivolet",2612],["Colle del","Moncenisio",2083],["Colle della","Lombarda",2350],["Passo del","Maloja",1815],["Passo del","Lucomagno",1914],["Passo della","Cisa",1041],["Passo di","Croce Arcana",1669],["Passo del","Giogo",882],["Campo","Imperatore",2130],["Passo del","Bracco",615],["Passo dei","Giovi",472],["Passo di","Gavia",2652],["Passo d’","Eira",2208],["Passo dell’","Aprica",1176],["Passo","Maniva",1664],["Colle di","Balisio",723],["Passo del","Penice",1149],["Passo","Sella",2244],["Passo","Fedaia",2057],["Passo di","Costalunga",1745],["Passo","Manghen",2047],["Passo","Furcia",1789],["Passo del","Rombo",2474],["Passo","Falzarego",2105],["Passo","Cimabanche",1530],["Monte","Grappa",1745],["Colle del","Piccolo San Bernardo",2188],["Colle delle","Finestre",2178],["Colle dell’","Agnello",2744],["Colle di","Tenda",1871],["Passo dello","Julier",2284],["Passo del","San Gottardo",2106],["Passo del","Cerreto",1261],["Passo della","Futa",903],["Passo del","Muraglione",907],["Passo","Lanciano",1306],["Passo del","Bocco",956],["Sicilia","Etna, Rifugio Sapienza",1910],["Passo del","Mortirolo",1852],["Passo dello","Spluga",2114],["Passo del","Vivione",1828],["Passo della","Presolana",1297],["Culmine","San Pietro",1258],["Passo del","Tonale",1883],["Passo","Pordoi",2239],["Passo","Rolle",1989],["Passo","Nigra",1688],["Passo","Vezzena",1402],["Passo del","Giovo",2094],["Passo del","Brennero",1370],["Passo","Valparola",2192],["Passo","Duran",1601],["Passo di","Monte Croce Carnico",1360],["Colle","San Carlo",1971],["Colle del","Sestriere",2035],["Colle della","Maddalena",1996],["Passo del","Bernina",2328],["Passo del","San Bernardino",2065],["Passo del","Sempione",2005],["Passo dell’","Abetone",1388],["Passo della","Raticosa",968],["Passo delle","Capannelle",1300],["Abruzzo","Blockhaus",2142],["Passo del","Turchino",532],["Portella","Mandrazzi",1125]].sort((a, b) => a[2] - b[2]), y = m => 100 - (m - 300) / 2500 * 92, x = i => (i + .5) / 81 * 1000, mine = new Set();
+    const line = "M0 " + y(S[0][2]) + S.map((s, i) => `L${x(i)} ${y(s[2])}`).join("") + "L1000 " + y(S[80][2]);
+    $("ridge").setAttribute("viewBox", "0 0 1000 100"); $("ridge").innerHTML = `<path d="${line}V100H0Z" fill="var(--panel2)"/><path d="M0 ${y(1000)}H1000M0 ${y(2000)}H1000" stroke="var(--line)"/><path d="${line}" fill="none" stroke="var(--muted)" stroke-width="2"/><path id="pd" stroke="var(--accent)" stroke-width="11" stroke-linecap="round"/><path id="pl" stroke="var(--text)" stroke-width="2"/><path id="pp" stroke="var(--text)" stroke-width="17" stroke-linecap="round"/>`;
+    const dot = i => `M${x(i)} ${y(S[i][2])}h.01`; let at = 80;
+    const show = () => { $("pd").setAttribute("d", [...mine].map(dot).join("")); $("pl").setAttribute("d", `M${x(at)} ${y(S[at][2])}V100`); $("pp").setAttribute("d", dot(at)); const [a, b, m] = S[at]; $("sign").innerHTML = `<small>${a}</small><b>${b}</b><span>${m} m</span>`; $("pass").setAttribute("aria-valuetext", `${a} ${b}, ${m} metri`); const h = mine.has(at); $("did").classList.toggle("on", h); $("did").setAttribute("aria-pressed", h); $("did").textContent = h ? "Fatto" : "L’ho fatto"; $("got").textContent = mine.size; };
+    $("pass").addEventListener("input", e => { at = +e.target.value; navigator.vibrate?.(4); show(); });
+    // The thumb of a range stops short of the edges: read the finger instead.
+    const drag = e => { if (e.pointerType == "mouse" && !e.buttons) return; const r = $("pass").getBoundingClientRect(), i = Math.max(0, Math.min(80, Math.floor((e.clientX - r.left) / r.width * 81))); if (i != at) { at = i; $("pass").value = i; show(); } };
+    $("pass").addEventListener("pointerdown", drag); $("pass").addEventListener("pointermove", drag); $("pass").addEventListener("change", e => { $("pass").value = at; });
+    $("did").addEventListener("click", () => { mine.has(at) ? mine.delete(at) : mine.add(at); navigator.vibrate?.(12); show(); }); show(); }
+
+  { const d = new Date(); d.setDate(d.getDate() + (7 - d.getDay())); $("dd").textContent = d.getDate(); $("mm").textContent = d.toLocaleDateString("it-IT", { month: "short" }); } // always next Sunday
+  $("rsvp").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; one($("rsvp"), b); const i = [...$("rsvp").children].indexOf(b); $("tk").classList.toggle("in", i == 0); $("num").textContent = i == 0 ? "7 partecipanti" : i == 1 ? "6 partecipanti, 1 forse" : "6 partecipanti"; });
+
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); fio.unobserve(e.target); } }), { rootMargin: "0px 0px -38% 0px" });
+  [...$("fall").children].forEach(l => fio.observe(l));
+
   const area = km => { const r = 16 + km * 8.2, dx = r * .46, dy = -r * .34; $("kmo").textContent = km + " km";
-    $("area").innerHTML = `<g fill="none" stroke="#3f7f9c" stroke-opacity=".45" stroke-width="1.3">${rings(130, 110, 9, 24, 2)}${rings(450, 330, 10, 24, 5)}</g>
-      <circle cx="${280 + dx}" cy="${200 + dy}" r="${r}" fill="#2bb8e6" fill-opacity=".2" stroke="#2bb8e6" stroke-width="2.5" stroke-dasharray="7 7"/>
-      <circle cx="280" cy="200" r="15" fill="#f1f6fa" fill-opacity=".22"/><circle cx="280" cy="200" r="7" fill="#f1f6fa"/><text x="280" y="234" fill="#f1f6fa" font-size="17" font-weight="600" text-anchor="middle" font-family="Int,sans-serif">Tu</text>`; };
+    $("area").innerHTML = `<g fill="none" stroke="var(--accent)" stroke-opacity=".3" stroke-width="1.3">${rings(130, 110, 9, 24, 2)}${rings(450, 330, 10, 24, 5)}</g>
+      <circle cx="${280 + dx}" cy="${200 + dy}" r="${r}" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 7"/>
+      <circle cx="280" cy="200" r="15" fill="var(--text)" fill-opacity=".22"/><circle cx="280" cy="200" r="7" fill="var(--text)"/><text x="280" y="236" fill="var(--text)" font-size="20" font-weight="600" text-anchor="middle" font-family="Int,sans-serif">Tu</text>`; };
   $("km").addEventListener("input", e => area(+e.target.value)); area(5);
 
-  // Hero: night road towards the ridge. The still parts are drawn once, only the road moves.
-  { const cv = $("road"), c = cv.getContext("2d"), back = document.createElement("canvas"); let W, H, D, hz, vx, on = true, t0 = 0, dist = 0, last = 0;
-    const ridge = (g, base, amp, f, s, col, light, snow) => { const tri = v => Math.abs((((v % 1) + 1) % 1) * 2 - 1), y = x => base - amp * (.5 * tri(x * f + s) + .27 * tri(x * f * 2.37 + s * 1.7) + .13 * tri(x * f * 5.3 + s * 2.9) + .035 * tri(x * f * 12.7 + s) + .012 * tri(x * f * 31 + s * 5)); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 3) g.lineTo(x, y(x)); g.lineTo(W, H); g.fillStyle = col; g.fill(); if (snow) { g.save(); g.clip(); g.beginPath(); for (let x = 0; x <= W; x += 3) { const d = Math.max(0, base - amp * .62 - y(x)); g[x ? "lineTo" : "moveTo"](x, y(x) + d * (.55 + .45 * tri(x * .021)) * (Math.abs(x - W / 2) < Math.max(W * .22, 330) ? 0 : tri(x * .006 + .2) > .45 ? 1 : .35)); } g.lineTo(W, 0); g.lineTo(0, 0); g.fillStyle = "rgba(236,248,254,.9)"; g.fill(); g.restore(); } if (light) { g.beginPath(); for (let x = 0; x <= W; x += 3) x ? g.lineTo(x, y(x)) : g.moveTo(x, y(x)); g.strokeStyle = light; g.lineWidth = 1.4; g.stroke(); } };
-    const size = () => { const r = cv.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = back.width = W * D; cv.height = back.height = H * D; hz = H * .6; vx = W / 2;
-      const g = back.getContext("2d"); g.setTransform(D, 0, 0, D, 0, 0);
-      let k = g.createLinearGradient(0, 0, 0, hz); k.addColorStop(0, "#02131f"); k.addColorStop(.5, "#04304c"); k.addColorStop(.82, "#0b7ba6"); k.addColorStop(1, "#4cc3e4"); g.fillStyle = k; g.fillRect(0, 0, W, H);
-      let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < W / 9; i++) { g.fillStyle = `rgba(241,246,250,${rnd() * .45})`; g.fillRect(rnd() * W, rnd() * hz * .45, 1.3, 1.3); }
-      k = g.createRadialGradient(vx, hz, 0, vx, hz, Math.max(W * .42, 320)); k.addColorStop(0, "rgba(210,244,255,.6)"); k.addColorStop(.35, "rgba(90,200,236,.24)"); k.addColorStop(1, "rgba(43,184,230,0)"); g.fillStyle = k; g.fillRect(0, 0, W, H);
-      ridge(g, hz + 4, H * .27, .0021, .31, "#0a5175", "rgba(190,236,252,.25)", true); ridge(g, hz + 8, H * .18, .0031, .72, "#06354f", "rgba(150,220,245,.16)"); ridge(g, hz + 14, H * .11, .0052, .15, "#03202f", "rgba(120,200,230,.1)");
-      k = g.createLinearGradient(0, hz, 0, H); k.addColorStop(0, "#041826"); k.addColorStop(1, "#06121e"); g.fillStyle = k; g.fillRect(0, hz + 10, W, H);
-      const pine = (x, y, h) => { g.beginPath(); g.moveTo(x, y - h); for (let i = 1; i <= 5; i++) { const w = h * .055 * i, yy = y - h + h * .19 * i; g.lineTo(x + w, yy); g.lineTo(x + w * .45, yy - h * .02); } g.lineTo(x, y); for (let i = 5; i >= 1; i--) { const w = h * .055 * i, yy = y - h + h * .19 * i; g.lineTo(x - w * .45, yy - h * .02); g.lineTo(x - w, yy); } g.closePath(); g.fill(); };
-      g.fillStyle = "#010c16"; for (let i = 0; i < 26; i++) { const a = i / 26, side = i % 2 ? 1 : -1, off = W * (.5 - .47 * a * a) + rnd() * 30; pine(vx + side * (W / 2 - (W / 2 - off) * .0 - rnd() * W * .22 * (1 - a) - a * W * .2), hz + 26 + (1 - a) * H * .1, 46 + (1 - a) * H * .2 * (.7 + rnd() * .5)); } };
-    // z = distance ahead; y and half width from it
-    const at = z => { const p = 1 / z; return [hz + 10 + (H - hz) * p, Math.max(W * .62, 460) * p]; };
-    const quad = (x0, x1, za, zb, col) => { const [ya, wa] = at(za), [yb, wb] = at(zb); c.beginPath(); c.moveTo(vx + x0 * wa, ya); c.lineTo(vx + x1 * wa, ya); c.lineTo(vx + x1 * wb, yb); c.lineTo(vx + x0 * wb, yb); c.fillStyle = col; c.fill(); };
-    const draw = t => { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(back, 0, 0); c.setTransform(D, 0, 0, D, 0, 0);
-      quad(-1, 1, .9, 60, "#0a1c29"); quad(-.965, -.93, .9, 60, "#c9d8e2"); quad(.93, .965, .9, 60, "#c9d8e2");
-      for (let i = 0; i < 26; i++) { const z = .5 + i * 1.6 - dist % 1.6; if (z > .55) { quad(-.022, .022, z, z + .75, `rgba(241,246,250,${Math.min(1, 3.2 / z)})`); }
-        for (const sd of [-1, 1]) { const zz = z + .4; if (zz < .9) continue; const [y, w] = at(zz), h = 90 / zz; c.fillStyle = "#c3d3de"; c.fillRect(vx + sd * w * 1.12 - 3 / zz, y - h, 6 / zz + .6, h); c.fillStyle = "#2bb8e6"; c.fillRect(vx + sd * w * 1.12 - 3 / zz, y - h * .82, 6 / zz + .6, h * .2); } }
-      const cyc = (t / 1000) % 9; if (cyc < 5 && !still) { const z = 40 * Math.pow(.92 / 40, cyc / 5), [y, w] = at(z), x = vx - w * .5, h = 78 / z, a = Math.min(1, cyc * 1.5), R = Math.min(260, 60 + 170 / z); const g = c.createRadialGradient(x, y - h, 0, x, y - h, R); g.addColorStop(0, `rgba(240,250,255,${a})`); g.addColorStop(.09, `rgba(190,232,250,${.6 * a})`); g.addColorStop(1, "rgba(120,205,240,0)"); c.fillStyle = g; c.fillRect(x - R, y - h - R, R * 2, R * 2); } };
-    const loop = t => { if (!on) { last = 0; return; } dist += last ? Math.min(60, t - last) / 1000 * 3.1 : 0; last = t; draw(t); requestAnimationFrame(loop); };
-    size(); draw(3200); addEventListener("resize", () => { size(); draw(last || 3200); });
-    const hio = new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !still; if (on && (!was || !last)) requestAnimationFrame(loop); }); on = false; hio.observe(cv);
-  }
+  // Themes: the same five palettes as the app (docs/design/tokens.json)
+  { const T = {"alpino":{"bg":"#06121E","panel":"#0D2030","panel2":"#142C41","text":"#F1F6FA","muted":"#94AABB","accent":"#2BB8E6","onAccent":"#03131E","d":"Alpino: Blu di quota"},"corsa":{"bg":"#0C0B0A","panel":"#171514","panel2":"#22201D","text":"#F0E9DE","muted":"#A1998F","accent":"#FF6124","onAccent":"#140D09","d":"Corsa: Arancio e inchiostro"},"bosco":{"bg":"#0A110C","panel":"#141E17","panel2":"#1D2A20","text":"#EFF3EA","muted":"#9BAA9C","accent":"#C6E04A","onAccent":"#11170A","d":"Bosco: Lime tra i pini"},"tramonto":{"bg":"#140E17","panel":"#211826","panel2":"#2E2235","text":"#F6EEF4","muted":"#AE9DB0","accent":"#FF8AB3","onAccent":"#1D0A13","d":"Tramonto: Rosa delle Dolomiti"},"asfalto":{"bg":"#0E0F11","panel":"#191B1E","panel2":"#24272B","text":"#F2F3F5","muted":"#9DA2A9","accent":"#E3E7EC","onAccent":"#101214","d":"Asfalto: Bianco su grafite"}};
+    $("tints").innerHTML = Object.entries(T).map(([k, p]) => `<button data-t="${k}" aria-pressed="${k == "alpino"}" style="--b:${p.panel};--t:${p.text};--a:${p.accent}"><span><strong>${p.d.split(":")[0]}</strong><br>${p.d.split(": ")[1]}</span><i></i></button>`).join("");
+    $("tints").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; one($("tints"), b); const p = T[b.dataset.t], s = document.documentElement.style; for (const k in p) if (k != "d") s.setProperty("--" + k, p[k]); document.querySelector("meta[name=theme-color]").content = p.bg; }); }
 }
 </script>
 </body>
