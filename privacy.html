@@ -43,9 +43,10 @@ header a { text-decoration:none; color:var(--text); font-family:ui-serif, "New Y
 <h2>2. Quali dati trattiamo</h2>
 <h3>Account</h3>
 <ul>
-<li><strong>Identificativo utente</strong>: un codice univoco generato quando entri con Accedi con Apple o con l&#x27;account demo (un account di prova senza nome né email, non visibile agli altri).</li>
-<li><strong>Accedi con Apple</strong>: riceviamo da Apple un identificativo stabile e, solo la prima volta, il nome se decidi di condividerlo. Non chiediamo la tua email. Se Apple dovesse comunque includerne una (anche un indirizzo &quot;relay&quot; anonimo di Apple), è usata solo per gestire l&#x27;account e non per comunicazioni commerciali.</li>
-<li>Non usiamo password.</li>
+<li><strong>Identificativo utente</strong>: un codice univoco generato quando crei un account. L&#x27;account demo, invece, funziona solo sul tuo iPhone: non crea nessun account sul server.</li>
+<li><strong>Accedi con Apple</strong>: riceviamo da Apple un identificativo stabile e, solo la prima volta, il nome se decidi di condividerlo. Con Apple non chiediamo la tua email. Se Apple dovesse comunque includerne una (anche un indirizzo &quot;relay&quot; anonimo di Apple), è usata solo per gestire l&#x27;account e non per comunicazioni commerciali.</li>
+<li><strong>Email e password</strong> (se scegli questa strada invece di Apple): servono per creare l&#x27;account, confermarlo e accedere. La password è conservata solo in forma cifrata irreversibile (hash): non possiamo leggerla. L&#x27;email non è visibile agli altri motociclisti e non la usiamo per comunicazioni commerciali.</li>
+<li>Se lo scegli, puoi salvare le credenziali nel gestore di password del tuo iPhone.</li>
 </ul>
 <h3>Profilo</h3>
 <p>Nome o soprannome, marca, modello e categoria della moto, stili di guida, esperienza, biografia, foto del profilo, foto della moto. Queste informazioni sono visibili agli altri motociclisti.</p>
@@ -111,7 +112,7 @@ header a { text-decoration:none; color:var(--text); font-family:ui-serif, "New Y
 <h3>Meteo</h3>
 <p>Per mostrarti le previsioni al ritrovo e lungo i percorsi, l&#x27;app invia le coordinate di quei punti (non la tua identità) a Open-Meteo (open-meteo.com), servizio meteo con sede nell&#x27;UE.</p>
 <h3>Scadenze della moto</h3>
-<p>Contachilometri, tagliandi, revisione, bollo e assicurazione che inserisci restano solo sul tuo iPhone.</p>
+<p>Moto del garage, contachilometri, rifornimenti, tagliandi, revisione, bollo, assicurazione, passi e impostazioni sono salvati sul server insieme al tuo account, per ritrovarli se cambi telefono o rientri. Stanno in una tabella privata: gli altri utenti non possono leggerli. Il contatto di emergenza resta solo sul tuo iPhone.</p>
 <h3>Foto</h3>
 <p>Ogni moto del garage ha una foto, che scatti o scegli tu: serve a riconoscerla. La foto della moto che usi è visibile agli altri motociclisti sul tuo profilo; quando la cambi, cancelliamo quella vecchia. Inquadra la moto e non persone; se vuoi, copri la targa. La fotocamera si apre solo quando premi &quot;Scatta&quot;.</p>
 <p>Le foto di profilo, delle moto e dei giri sono salvate in uno spazio di archiviazione accessibile tramite link pubblici non indovinabili. <strong>Chiunque abbia il link può vedere la foto</strong>, anche se il giro è impostato come &quot;solo io&quot;. Prima del caricamento l&#x27;app ricodifica le immagini, operazione che normalmente rimuove i metadati di posizione (EXIF). Non caricare foto che non vuoi rendere visibili.</p>
